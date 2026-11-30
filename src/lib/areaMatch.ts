@@ -2,11 +2,11 @@
 // Case-insensitive on a name or an alias; plain "DHA" counts as served (parent of the DHA Phase areas); a sub-area alone ("Block R") does not;
 // "Johar Town Block R" is the parent Johar Town. "Punjab Society" is served. "Park View Society" = Park View City.
 // Bahria Town, Bahria Orchard and Nasheman Iqbal stay distinct: only exact names match, no prefix guessing beyond the Phase rule.
-import areaData from '../data/areas.json';
+import { areas } from '../data/areas.json'; // named import: the file's top 'source' note never reaches the browser (D293)
 const norm = (t: string) => t.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const served = new Map<string, string>();
 const subOf = new Map<string, string[]>();
-for (const a of areaData.areas) {
+for (const a of areas) {
   served.set(norm(a.name), a.name);
   a.aliases.forEach((x) => served.set(norm(x), a.name));
   const m = /^(.*) phase \d+$/i.exec(a.name);
