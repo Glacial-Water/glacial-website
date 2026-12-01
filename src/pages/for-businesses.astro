@@ -310,7 +310,7 @@ const steps = [
       return { name: val('b-name'), mobile: val('b-phone'), whatsapp: val('b-wa'), email: val('b-mail'), area: val('b-area'),
         details: 'Business: ' + (val('b-biz') || 'not given') + ' | Bottles a week: ' + count + ' | Best days: ' + (picked.length ? picked.join(', ') : 'to discuss') };
     },
-    hide: () => [$('b-send'), ...Array.from(bHost.querySelectorAll<HTMLElement>('.fields, .foot:not(#b-express-note)'))],
+    hide: () => [$('b-send'), ...Array.from(bHost.querySelectorAll<HTMLElement>('.ask, .qbox, .fields, .foot:not(#b-express-note)'))],
   });
   document.querySelectorAll<HTMLElement>('.day').forEach((d) => d.addEventListener('click', () => {
     d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');

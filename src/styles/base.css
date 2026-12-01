@@ -32,6 +32,9 @@ img { max-width: 100%; height: auto; }
 .fab-btn:focus-visible { outline: 2px solid var(--glacier); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .fabs { transition: none; } }
 
+/* D297: the hidden attribute always wins over a part's own display style, so a form that has been sent really closes. */
+[hidden] { display: none !important; }
+
 /* D283: the forms send to the leads sheet. Trap field hidden from people, screen readers and autofill; the sent state; the small WhatsApp choice. */
 .lead-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .wa.lead-mode svg { display: none; }
