@@ -28,7 +28,7 @@ const tick = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       <p class="eyebrow">ABOUT GLACIAL</p>
       <h1>Pure water. Delivered with care.</h1>
       <p class="lede">Certified every month. Chlorine-free. At your door every week, across Lahore.</p>
-      <a class="wa" href={whatsappUrl}><Fragment set:html={waGlyph} />Order on WhatsApp</a>
+      <a class="order-now order-now--top" href={`${base}order/`}>Order now</a>
     </div>
   </section>
 
@@ -149,7 +149,6 @@ const tick = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       <h2>Choose the best for your family. Choose Glacial.</h2>
       <p class="sub">Send your order in one minute. We call you to confirm your delivery day and time.</p>
       <a class="order-now" href={`${base}order/`}>Order now</a>
-      <a class="wa" href={whatsappUrl}><Fragment set:html={waGlyph} />Order on WhatsApp</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>
     </div>
   </section>
