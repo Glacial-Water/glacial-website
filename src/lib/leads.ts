@@ -78,6 +78,15 @@ export function wireLead(w: LeadWiring) {
   fallbackNote.hidden = true;
   w.button.after(fallbackNote);
 
+  // D307: no tick box; one small line under the send button. The link opens the Privacy page in a new tab so nothing typed is lost.
+  const consent = document.createElement('p');
+  consent.className = 'lead-consent';
+  consent.append('By sending this you agree to ');
+  const pl = document.createElement('a');
+  pl.href = import.meta.env.BASE_URL + 'privacy/'; pl.target = '_blank'; pl.rel = 'noopener'; pl.textContent = 'how we use your details';
+  consent.append(pl, '.');
+  w.button.after(consent); // directly under the button, above the failure note
+
   w.button.classList.add('lead-mode');
   let active = true;
   let busy = false;
@@ -115,7 +124,7 @@ export function wireLead(w: LeadWiring) {
     (window as any).dataLayer = (window as any).dataLayer || [];
     (window as any).dataLayer.push({ event: 'site_form_sent', form_kind: w.kind }); // the form's kind only: no name, number, email or address
     w.hide().forEach((n) => { n.hidden = true; });
-    trapWrap.hidden = true; fallbackNote.hidden = true;
+    trapWrap.hidden = true; fallbackNote.hidden = true; consent.hidden = true;
     const box = document.createElement('div');
     box.className = 'lead-sent';
     box.setAttribute('role', 'status');
@@ -134,6 +143,7 @@ export function wireLead(w: LeadWiring) {
       active = on;
       w.button.classList.toggle('lead-mode', on);
       trapWrap.hidden = !on;
+      consent.hidden = !on; // Order's walk-in choice sends no request, so no line
     },
   };
 }
