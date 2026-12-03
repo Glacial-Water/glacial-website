@@ -26,11 +26,17 @@ img { max-width: 100%; height: auto; }
 .fab-wa { background: var(--whatsapp); color: var(--on-whatsapp); }
 .fab-wa:hover { background: var(--whatsapp-hover); color: var(--on-whatsapp); }
 .fab-wa:active { background: var(--whatsapp-active); }
+.fab-order { background: var(--glacier); color: #fff; }
+.fab-order:hover { background: var(--navy-hover); color: #fff; }
+.fab-order:active { background: var(--navy-active); }
 .fab-call { background: var(--navy); }
 .fab-call:hover { background: var(--navy-hover); color: #fff; }
 .fab-call:active { background: var(--navy-active); }
 .fab-btn:focus-visible { outline: 2px solid var(--glacier); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .fabs { transition: none; } }
+
+/* D301: main Order buttons open the Order page; the top-of-band one has room above it. */
+.order-now--top { margin-top: 20px; }
 
 /* D297: the hidden attribute always wins over a part's own display style, so a form that has been sent really closes. */
 [hidden] { display: none !important; }

@@ -21,7 +21,11 @@ const socialImage = Astro.site ? new URL(`${import.meta.env.BASE_URL.replace(/\/
 const socialUrl = Astro.site ? new URL(canonical0 ?? Astro.url.pathname, Astro.site).href : undefined;
 // Google Tag Manager (D238): production build only; the preview loads no tag. One container, loaded after the page's load event (D261). No GA4 or pixel code in the site.
 const gtmId = 'GTM-T5G4VPZK';
-const { title, description = 'Glacial — pure water, delivered across Lahore.', socialDescription, noindex = false, fabHref = whatsappUrl, fabLabel = 'Order' } = Astro.props;
+const { title, description = 'Glacial — pure water, delivered across Lahore.', socialDescription, noindex = false, fabHref, fabLabel = 'Order' } = Astro.props;
+// D301: a page that passes its own question link keeps the WhatsApp button; every other page gets an Order button that opens the Order page (and none on the Order page itself).
+const orderHref = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}order/`;
+const onOrderPage = Astro.url.pathname.replace(/\/$/, '').endsWith('/order');
+const fabIsWhatsApp = fabHref !== undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -60,9 +64,15 @@ const { title, description = 'Glacial — pure water, delivered across Lahore.',
       <a class="fab-btn fab-call" href={`tel:${phoneTel}`} aria-label="Call Glacial">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.7 1.7 0 0 1-1.9 1.7 17 17 0 0 1-7.4-2.6 16.6 16.6 0 0 1-5.1-5.1A17 17 0 0 1 4 6.1 1.7 1.7 0 0 1 5.7 4.2h2.6a1.7 1.7 0 0 1 1.7 1.5c.1.8.3 1.6.6 2.4a1.7 1.7 0 0 1-.4 1.8l-1.1 1.1a13.6 13.6 0 0 0 5.1 5.1l1.1-1.1a1.7 1.7 0 0 1 1.8-.4c.8.3 1.6.5 2.4.6a1.7 1.7 0 0 1 1.5 1.7z"/></svg>
       </a>
+      {fabIsWhatsApp ? (
       <a class="fab-btn fab-wa" id="fab" href={fabHref} aria-label="Order on WhatsApp">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>
       </a>
+      ) : !onOrderPage && (
+      <a class="fab-btn fab-order" id="fab" href={orderHref} aria-label="Order">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+      </a>
+      )}
     </div>
     <script>
       // Watches every WhatsApp button (.wa), every call link, and every [data-fab-hide] element, and hides the pair while any is on screen.
@@ -73,7 +83,7 @@ const { title, description = 'Glacial — pure water, delivered across Lahore.',
           entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
           fabs.classList.toggle('is-hidden', seen.size > 0);
         });
-        document.querySelectorAll('.wa, [data-fab-hide], a[href^="tel:"]:not(.fab-btn)').forEach((el) => io.observe(el));
+        document.querySelectorAll('.wa, .order-now, [data-fab-hide], a[href^="tel:"]:not(.fab-btn)').forEach((el) => io.observe(el));
       }
     </script>
   </body>
