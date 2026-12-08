@@ -99,7 +99,7 @@ const description = current === 'privacy'
           <li class="pt"><span class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a6f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[t.icon]} /></span><div><p class="ptt">{t.title}</p><p class="ptl">{t.text}</p></div></li>
         ))}
       </ul>
-      <p class="para">We use your details only to confirm and deliver your order, and to help you afterwards. You agree to this with the tick box on the order form.</p>
+      <p class="para">We use your details only to confirm and deliver your order, and to help you afterwards. You agree to this when you send a form on this site.</p>
       <ul class="pts more" aria-label="More about your details">
         {more.map((t) => (
           <li class="pt"><span class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a6f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[t.icon]} /></span><div><p class="ptt">{t.title}</p><p class="ptl">{t.marker ? <span class="ph">{t.marker}</span> : t.html ? <Fragment set:html={t.html} /> : t.text}</p></div></li>
@@ -127,7 +127,7 @@ const description = current === 'privacy'
 
   <section class="band navy closing">
     <div class="col">
-      <h2>Ready? Order in one minute.</h2>
+      <h2>Ready? Order online.</h2>
       <p class="csub">Questions about these pages? Message us, or call. We call you to confirm your delivery day and time.</p>
       <a class="order-now" href={`${base}order/`}>Order now</a>
       <a class="wa" href={askGeneral}><Fragment set:html={waGlyph} /> Message on WhatsApp</a>

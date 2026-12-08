@@ -40,6 +40,8 @@ img { max-width: 100%; height: auto; }
 .wa.lead-mode svg { display: none; }
 button.wa, a.wa { cursor: pointer; }
 .lead-fail { margin: 12px 0 0; font-size: 15px; line-height: 1.4; }
+.lead-consent { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: inherit; opacity: 0.9; text-align: center; }
+.lead-consent a { color: inherit; font-weight: 600; text-decoration: underline; }
 .lead-fail a { color: inherit; font-weight: 600; }
 .lead-sent { padding: 8px 0 4px; }
 .lead-sent h2 { margin: 0 0 8px; }
