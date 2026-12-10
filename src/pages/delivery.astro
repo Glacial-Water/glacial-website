@@ -27,7 +27,7 @@ const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" str
 const waDelivery = 'https://wa.me/923111125124?text=' + encodeURIComponent('Hi Glacial, I have a question about delivery.');
 const steps = [
   'Check your area|Type it in below. The answer shows right away.',
-  'Send your order on WhatsApp|Your bottles and your address. About one minute.',
+  'Send your order on this site|Your bottles and your address.',
   'We call you|We call you to confirm your delivery day and time.',
 ];
 // Calendar: four weeks, one column marked with the same 3-hour window. Thursday 11am–2pm is only an example; the day and time are set on our call (D151 f, g).
@@ -186,7 +186,7 @@ const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay:
         <div class="area-live" id="d-area-answer" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
       <p class="foot">{leadsOn ? 'We\'ll call you about delivery in your area.' : 'We\'ll message you about delivery in your area.'}</p>
-      <a class="wa" id="d-area-href" href={whatsappUrl}><Fragment set:html={waGlyph} />Check my area</a>
+      <a class="wa" id="d-area-href" href={whatsappUrl}><Fragment set:html={waGlyph} />Request a call back</a>
     </div>
   </section>
 
@@ -240,7 +240,7 @@ const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay:
   <section class="band navy contact">
     <div class="col">
       <h2>Start your subscription today!</h2>
-      <p class="lede">Send your order in one minute. We call you to confirm your delivery day and time.</p>
+      <p class="lede">Send your order online. We call you to confirm your delivery day and time.</p>
       <a class="order-now" href={`${base}order/`}>Order now</a>
       <a class="wa" href={waDelivery}><Fragment set:html={waGlyph} />Ask about delivery</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>
