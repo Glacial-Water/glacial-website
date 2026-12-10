@@ -8,7 +8,7 @@
 // four-field offer sheet (D109), shop redraw (D107) and the once-only CSS/SVG motion on the price grid (D110).
 // B5 (21 Oct) = the redraw from HomeB.dc.html canvas version 23 (D95-D97, D101): hero centred, larger seal, Licensed strip,
 // mixed security tiles with their own steppers, no monthly total, new express headline, area wording, original shopfront.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import '@fontsource/noto-naskh-arabic/arabic-600.css'; // Urdu font, self-hosted (D81 c); loaded on Home only
 import BadgeRow from '../components/BadgeRow.astro';
 import CallIcon from '../components/CallIcon.astro';
@@ -57,6 +57,8 @@ const showQuotes = reviewQuotes.length >= 3;
 // Where "See all reviews on Google" points: a Google Maps search for the business (same pattern as the shop directions). CONFIRM: swap for the exact Google profile address when Umer supplies it.
 const googleReviewsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Glacial Water Lahore');
 const base = import.meta.env.BASE_URL;
+// D333 (1): the same picture and sizes as the hero <Image> below, so the preload and the page ask for the same file.
+const heroPre = await getImage({ src: hero, widths: [393, 550], sizes: '100vw' });
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
 const steps = ["Deep Underground Water Sourcing", "Multimedia Filtration", "Activated Carbon", "Ultra-Filtration", "Reverse Osmosis", "Mineral Fortification", "Ozone Sterilization", "Ultra-Filtration|A second pass, after ozone sterilization.", "UV Sterilization", "Sterilized Bottles"];
 // Canvas pixel -> fluid length. Each picture frame sets --u = frame width / canvas width, so overlays stay glued to the artwork at any width.
@@ -69,8 +71,11 @@ const sparkle = 'M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 1
 const star = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z';
 ---
 <Base title="Glacial — pure water, delivered across Lahore">
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={heroPre.src} imagesrcset={heroPre.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
+  </Fragment>
   <figure class="hero-photo">
-    <Image src={hero} alt="Three generations of a family sitting together on a sofa at home, glasses of water in their hands, a Glacial dispenser behind them" widths={[393, 550]} sizes="100vw" loading="eager" />
+    <Image src={hero} alt="Three generations of a family sitting together on a sofa at home, glasses of water in their hands, a Glacial dispenser behind them" widths={[393, 550]} sizes="100vw" loading="eager" fetchpriority="high" />
   </figure>
 
   <section class="band navy">
