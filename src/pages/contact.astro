@@ -1,7 +1,7 @@
 ---
 // Contact and support (D182), built from Contact.dc.html (canvas version 60). Indexable.
-// Six topic buttons (aria-pressed) + name / mobile / WhatsApp fields + an optional question build ONE pre-filled WhatsApp message to the one number on record (D5).
-// No form submission and no database (D22). The hero chat plays once in view, still with reduce-motion (D61, D110). Lazy images below the first screen.
+// Six topic buttons (aria-pressed) + name / mobile / WhatsApp fields + an optional question fill a REQUEST SLIP (D332, D340) that the form sends to the team (src/lib/leads.ts); WhatsApp is the small fallback link, pre-filled to the one number on record (D5).
+// While leadsOn is false the same button opens the pre-filled WhatsApp message instead. The hero chat plays once in view, still with reduce-motion (D61, D110). Lazy images below the first screen.
 // Claims (D179): no countdown, no punctuality promise, no reply-time promise (R-43, R-16). No testing-body names (D24). No monthly total (D91).
 // "More answers in the FAQ" goes to the FAQ "coming soon" stub until the FAQ page exists (D182 c). "Directions" links open a map search for the address as recorded (D131, D132).
 import { Image } from 'astro:assets';
@@ -14,6 +14,7 @@ import shop from '../assets/home/shop.svg';
 import rosette from '../assets/home/rosette.png';
 const base = import.meta.env.BASE_URL;
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
+const sendGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>';
 const chevron = '<svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const pin = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0a6f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const shops = ['32/5 Block A, DHA Phase 1, Lahore', '358-E, Johar Town, Near Allah Hu Chowk, Lahore'];
@@ -60,8 +61,8 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
       </div>
       <p class="eyebrow">CONTACT AND SUPPORT</p>
       <h1>Questions? Just message us.</h1>
-      <p class="lede">Pick a topic and send us your message. We call you back.</p>
-      <a class="wa" href="#c-help">Send us a message</a>
+      <p class="lede">Pick a topic and send. Our team calls you back. Or chat with us on WhatsApp.</p>
+      <a class="wa" href={whatsappUrl}><Fragment set:html={waGlyph} />Message us on WhatsApp</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>
     </div>
   </section>
@@ -69,7 +70,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
   <section class="band pale" id="c-help">
     <div class="col">
       <h2>What can we help with?</h2>
-      <p class="sub-ink">Tap one. Your message is ready to send.</p>
+      <p class="sub-ink">Tap a topic, add your number, and send. Our team calls you back.</p>
       <div class="topics" role="group" aria-label="Choose a topic">
         <button type="button" class="topic" data-topic="order" data-label="Order water" aria-pressed="false">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="20" fill="#e6f3f7"/><g class="ic" fill="none" stroke="#0a6f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h6M18 8v3M22 8v3"/><path d="M17.5 11h5c3 2 5.5 4 5.5 8v11a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V19c0-4 2.5-6 5.5-8z"/><path d="M20 19v7M16.5 22.5h7"/></g></svg>
@@ -111,12 +112,22 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
         <div class="field"><label for="c-msg">Your question <span>(optional)</span></label><textarea id="c-msg" rows="3"></textarea></div>
       </div>
 
-      <p class="preview-label">Your message</p>
-      <div class="chatbox" aria-live="polite">
-        <div class="bubble"><span id="c-preview"></span><span class="meta">ready to send <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#0a6f8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6.5l3 3L10 3.5M6 9.5l1 .5 7-7"/></svg></span></div>
+      <p class="preview-label">Your request</p>
+      <div class="slip" aria-live="polite">
+        <div class="slip-h">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>
+          <span>For our team</span>
+          <span class="to">We call you back</span>
+        </div>
+        <div class="slip-r"><span class="slip-k">Topic</span><span class="slip-v" id="s-topic"></span></div>
+        <div class="slip-r"><span class="slip-k">Name</span><span class="slip-v" id="s-name"></span></div>
+        <div class="slip-r"><span class="slip-k">Mobile (we call you on this)</span><span class="slip-v" id="s-mobile"></span></div>
+        <div class="slip-r"><span class="slip-k">WhatsApp</span><span class="slip-v" id="s-wa"></span></div>
+        <div class="slip-r"><span class="slip-k">Your question</span><span class="slip-v" id="s-msg"></span></div>
       </div>
-      <a class="wa" id="c-send" href={whatsappUrl}><Fragment set:html={waGlyph} />{leadsOn ? 'Send my message' : 'Send on WhatsApp'}</a>
-      <p class="fine">{leadsOn ? 'Our team calls you back on your mobile number.' : 'WhatsApp opens with your message written. You check it, then tap send.'}</p>
+      <a class="send" id="c-send" href={whatsappUrl}><Fragment set:html={sendGlyph} />{leadsOn ? 'Send to our team' : 'Send on WhatsApp'}</a>
+      <p class="fine">{leadsOn ? 'Our team gets your request. We call you on your mobile number.' : 'WhatsApp opens with your message written. You check it, then tap send.'}</p>
+      {leadsOn && <a class="link" id="c-wa-link" href={whatsappUrl}>Or chat with us on WhatsApp →</a>}
       <a class="link" href={`${base}for-businesses/`}>Business customer? Your account manager helps you →</a>
     </div>
   </section>
@@ -218,7 +229,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
   import { wireLead, leadsOn } from '../lib/leads';
   armMotion();
 
-  // One pre-filled WhatsApp message to the one number on record (D5): topic, name, mobile for the call-back, WhatsApp if different, then the question.
+  // The slip shows what the team receives; the same words build the pre-filled WhatsApp message to the one number on record (D5) for the fallback link.
   const WA = 'https://wa.me/923111125124';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const topics = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic'));
@@ -231,7 +242,14 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
       (val('c-wa') ? '\nWhatsApp: ' + val('c-wa') : '') +
       (val('c-msg') ? '\n\n' + val('c-msg') : '');
     const href = WA + '?text=' + encodeURIComponent(msg);
-    $('c-preview').textContent = msg;
+    const slip = (id: string, v: string, ph: string) => { const n = $(id); n.textContent = v || ph; n.classList.toggle('empty', !v); };
+    slip('s-topic', topic, '[pick a topic]');
+    slip('s-name', val('c-name'), '[your name]');
+    slip('s-mobile', val('c-mobile'), '[your mobile number]');
+    slip('s-wa', val('c-wa'), 'Same as mobile');
+    slip('s-msg', val('c-msg'), 'No question added');
+    const wl = document.getElementById('c-wa-link') as HTMLAnchorElement | null;
+    if (wl) wl.href = href;
     ($('c-send') as HTMLAnchorElement).href = href;
     const fab = document.getElementById('fab') as HTMLAnchorElement | null;
     if (fab) fab.href = href;
@@ -252,7 +270,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
     inputs: ['c-name', 'c-mobile', 'c-wa', 'c-mail', 'c-msg'], required: ['c-mobile'], mobileId: 'c-mobile',
     collect: () => ({ name: val('c-name'), mobile: val('c-mobile'), whatsapp: val('c-wa'), email: val('c-mail'),
       details: 'Help with: ' + (topic || 'not picked') + (val('c-msg') ? ' | ' + val('c-msg').replace(/\s+/g, ' ') : '') }),
-    hide: () => Array.from(cHost.querySelectorAll<HTMLElement>('.topics, .fields, .preview-label, .chatbox, .fine')).concat(cSend),
+    hide: () => Array.from(cHost.querySelectorAll<HTMLElement>('.topics, .fields, .preview-label, .slip, .fine, #c-wa-link')).concat(cSend),
   });
   if (leadsOn) ($('c-msg') as unknown as HTMLTextAreaElement).maxLength = 900; // leaves room for the topic in the one 'details' line (1,000 cap)
   render();
@@ -292,10 +310,16 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
   .field input, .field textarea { min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--ink-muted); border-radius: var(--radius-sm); background: #fff; font-family: inherit; font-size: 17px; line-height: 24px; color: var(--navy); }
   .field textarea { padding: 12px 14px; min-height: 88px; resize: vertical; }
   .preview-label { margin: 18px 0 8px; font-size: 15px; line-height: 21px; font-weight: 600; color: var(--navy); }
-  .chatbox { padding: 14px 12px 12px; box-sizing: border-box; background: var(--glacier-tint); border-radius: var(--radius-md); }
-  .bubble { margin-left: auto; max-width: 290px; padding: 10px 12px 8px; box-sizing: border-box; background: #fff; border: 1px solid var(--water-200); border-radius: 14px 14px 4px 14px; font-size: 15px; line-height: 21px; color: var(--navy); white-space: pre-line; overflow-wrap: anywhere; }
-  .meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: normal; }
-  #c-send { margin-top: 14px; }
+  .slip { box-sizing: border-box; background: #fff; border: 2px solid var(--glacier); border-radius: var(--radius-md); overflow: hidden; }
+  .slip-h { display: flex; align-items: center; gap: 10px; padding: 12px 16px; box-sizing: border-box; background: var(--navy); color: #fff; font-size: 17px; line-height: 24px; font-weight: 700; }
+  .slip-h .to { margin-left: auto; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--water-200); }
+  .slip-r { display: flex; flex-direction: column; gap: 2px; padding: 10px 16px; box-sizing: border-box; border-top: 1px solid var(--water-200); }
+  .slip-h + .slip-r { border-top: 0; }
+  .slip-k { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-muted); }
+  .slip-v { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--navy); white-space: pre-line; overflow-wrap: anywhere; }
+  .slip-v.empty { font-weight: 400; color: var(--ink-muted); }
+  .send { box-sizing: border-box; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; margin-top: 14px; padding: 0 18px; border-radius: var(--radius-md); background: var(--navy); color: #fff; font-size: 19px; line-height: 26px; font-weight: 700; text-decoration: none; }
+  .send:hover { background: var(--navy-hover); color: #fff; }
   .fine { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
   .fine.tight { margin-top: 4px; }
   .link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--glacier); text-decoration: none; }
