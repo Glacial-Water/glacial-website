@@ -26,5 +26,7 @@ export default defineConfig({
   site: production ? 'https://glacial.pk' : 'https://glacial-water.github.io',
   base: production ? '/' : '/glacial-website',
   trailingSlash: 'always',
+  // D333 (2): put the style files into each page so the first paint needs no extra trip (every page; one setting).
+  build: { inlineStylesheets: 'always' },
   integrations: [writeRedirects],
 });
