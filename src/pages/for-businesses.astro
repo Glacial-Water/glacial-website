@@ -251,6 +251,8 @@ const steps = [
   import { lookupArea } from '../lib/areaMatch';
   import { wireLead } from '../lib/leads';
   const WA = 'https://wa.me/923111125124';
+  // D347: the opening words of the pre-filled WhatsApp message, kept as they are live today (the business name follows). ONE place to swap when Customer Engagement's approved set arrives.
+  const OPENING = 'Business quote: ';
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const val = (id: string) => (($(id) as HTMLInputElement).value || '').trim();
   // Minimum 2 (weekly subscription, D42); the picture shows up to 16, then "+ N more". No monthly total (D91).
@@ -261,7 +263,7 @@ const steps = [
     function links() {
     const wa = val('b-wa');
     const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
-    const msg = 'Business quote: ' + (val('b-biz') || '[business]') + '\nName: ' + (val('b-name') || '[name]') + '\nMobile: ' + (val('b-phone') || '[mobile]') + (wa ? '\nWhatsApp: ' + wa : '') +
+    const msg = OPENING + (val('b-biz') || '[business]') + '\nName: ' + (val('b-name') || '[name]') + '\nMobile: ' + (val('b-phone') || '[mobile]') + (wa ? '\nWhatsApp: ' + wa : '') +
       '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss');
     ($('b-send') as HTMLAnchorElement).href = WA + '?text=' + encodeURIComponent(msg);
   }
@@ -311,6 +313,19 @@ const steps = [
         details: 'Business: ' + (val('b-biz') || 'not given') + ' | Bottles a week: ' + count + ' | Best days: ' + (picked.length ? picked.join(', ') : 'to discuss') };
     },
     hide: () => [$('b-send'), ...Array.from(bHost.querySelectorAll<HTMLElement>('.ask, .qbox, .fields, .foot:not(#b-express-note)'))],
+    // D347: the screen after a send, as drawn on the QuoteSent artboard
+    sent: {
+      headline: 'Your quote request is with our team.',
+      sub: 'Nothing more to do. Your account manager calls you back with your price.',
+      slipTitle: 'Your quote request',
+      rows: () => [
+        ['Bottles', String(count)],
+        ['Best delivery days', Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day).join(', ')],
+        ['Business', val('b-biz')], ['Mobile (we call you on this)', val('b-phone')], ['WhatsApp', val('b-wa')],
+      ],
+      steps: ['Our team has your quote request.', 'Your account manager calls you back with your price.', 'Full bottles on your days.'],
+      optionalLine: 'Your request is already with us. Want to chat as well? One tap opens WhatsApp with your request typed out.',
+    },
   });
   document.querySelectorAll<HTMLElement>('.day').forEach((d) => d.addEventListener('click', () => {
     d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
