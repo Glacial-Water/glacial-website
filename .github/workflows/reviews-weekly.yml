@@ -1,0 +1,28 @@
+name: Weekly reviews refresh
+
+# D330: once a week, early Monday morning Lahore time (03:17), ask Cloudflare Pages to rebuild glacial.pk. Every build first pulls the
+# newest reviews file from the data branch (reviews-data-scratch) by itself (scripts/fetch-reviews.mjs, run as "prebuild"). No merge by Umer,
+# nothing is pushed to main. If the file is missing or broken, the build keeps the copy already on main. If this run fails, glacial.pk stays as it was.
+on:
+  schedule:
+    - cron: '17 22 * * 0'   # Sunday 22:17 UTC = Monday 03:17 Lahore
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Cloudflare Pages to rebuild
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "The Cloudflare deploy hook is not set up yet (secret CLOUDFLARE_DEPLOY_HOOK is empty)." >&2
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$HOOK")
+          echo "Cloudflare answered $code"
+          [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
