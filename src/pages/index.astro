@@ -42,9 +42,18 @@ const cleanQuote = (text: string) => {
   if (!q) return null;
   return cut ? `${q}\u2026` : q;
 };
+// D344 (c): the site never edits a reviewer's words. If a review's text holds the same sentence twice or more, skip that review and use the next 5-star one.
+const repeatsItself = (text: any) => {
+  const sentences = String(text ?? '')
+    .replace(/["\u201C\u201D]+/g, '\n')
+    .split(/\n+|(?<=[.!?])\s+/)
+    .map((x) => x.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim())
+    .filter((x) => x.split(' ').length >= 4);
+  return new Set(sentences).size < sentences.length;
+};
 const reviewQuotes = hasReviews && Array.isArray(reviewData.reviews)
   ? reviewData.reviews
-      .filter((r: any) => r && Number(r.rating) === 5)
+      .filter((r: any) => r && Number(r.rating) === 5 && !repeatsItself(r.text))
       .map((r: any) => {
         const parts = String(r.author_name ?? '').trim().split(/\s+/).filter(Boolean);
         const who = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : (parts[0] ?? '');
@@ -53,7 +62,7 @@ const reviewQuotes = hasReviews && Array.isArray(reviewData.reviews)
       .filter((r: any) => r.quote && r.who)
       .slice(0, 3)
   : [];
-const showQuotes = reviewQuotes.length >= 3;
+const showQuotes = reviewQuotes.length >= 1; // D344 (c): fewer than three good quotes left? show those there are.
 // Where "See all reviews on Google" points: a Google Maps search for the business (same pattern as the shop directions). CONFIRM: swap for the exact Google profile address when Umer supplies it.
 const googleReviewsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Glacial Water Lahore');
 const base = import.meta.env.BASE_URL;
