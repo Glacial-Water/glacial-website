@@ -8,7 +8,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CallIcon from '../components/CallIcon.astro';
-import { phoneDisplay, phoneTel, whatsappUrl } from '../data/site';
+import { phoneDisplay, phoneTel, whatsappUrl, whatsappPlainUrl } from '../data/site';
 import seal from '../assets/home/seal.png';
 import badgeChlorine from '../assets/home/badge-chlorine-free.webp';
 import markPsqca from '../assets/home/mark-psqca.webp';
@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL;
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
 const chev = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const askBase = `${whatsappUrl}?text=`;
-const askDefault = askBase + encodeURIComponent('Hi Glacial, I have a question.');
+const askDefault = whatsappPlainUrl;
 
 type Item = { id: string; q: string; kw: string; body: string };
 type Group = { key: string; title: string; icon: string; items: Item[] };

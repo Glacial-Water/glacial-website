@@ -10,14 +10,14 @@ import BadgeRow from '../components/BadgeRow.astro';
 import CallIcon from '../components/CallIcon.astro';
 import Base from '../layouts/Base.astro';
 import StepList from '../components/StepList.astro';
-import { phoneDisplay, phoneTel } from '../data/site';
+import { phoneDisplay, phoneTel, whatsappPlainUrl } from '../data/site';
 import { leadsOn } from '../lib/leads';
 import BankDetails from '../components/BankDetails.astro';
 import seal from '../assets/home/seal.png';
 const base = import.meta.env.BASE_URL;
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
 const WA = 'https://wa.me/923111125124';
-const waAsk = WA + '?text=' + encodeURIComponent('Hi Glacial, I would like water delivery for my business.');
+const waAsk = whatsappPlainUrl;
 // Hero rack: two shelves of four bottles (36x48 drawing scaled 1.75), popping in left to right.
 const xs = [26, 98, 170, 242];
 const rack = Array.from({ length: 8 }, (_, i) => ({ at: `translate(${xs[i % 4]} ${i < 4 ? 7 : 101}) scale(1.75)`, d: `${(0.2 + i * 0.12).toFixed(2)}s` }));

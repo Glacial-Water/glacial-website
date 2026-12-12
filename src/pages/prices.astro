@@ -11,7 +11,7 @@ import Base from '../layouts/Base.astro';
 import '../styles/tiles.css';
 import '../styles/motion.css';
 import WayMotion from '../components/WayMotion.astro';
-import { phoneDisplay, phoneTel } from '../data/site';
+import { phoneDisplay, phoneTel, whatsappPlainUrl } from '../data/site';
 import seal from '../assets/home/seal.png';
 import bottleNew from '../assets/home/bottle-new.webp';
 import truck from '../assets/home/truck.jpg';
@@ -29,7 +29,7 @@ const sparkle = 'M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 1
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
 const minus = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a2a5b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
 const plus = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a2a5b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-const waPrice = 'https://wa.me/923111125124?text=' + encodeURIComponent('Hi Glacial, I have a question about your prices.');
+const waPrice = whatsappPlainUrl;
 // 10 + 1, drawn: ten refills numbered 1 to 10, then the eleventh FREE. Counts only, no prices (D151 b).
 const tenPlusOne = Array.from({ length: 11 }, (_, i) => {
   const free = i === 10;
