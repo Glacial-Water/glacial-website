@@ -7,7 +7,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CallIcon from '../components/CallIcon.astro';
-import { phoneDisplay, phoneTel, whatsappUrl } from '../data/site';
+import { phoneDisplay, phoneTel, whatsappUrl, whatsappPlainUrl } from '../data/site';
 import { leadsOn } from '../lib/leads';
 import BankDetails from '../components/BankDetails.astro';
 import shop from '../assets/home/shop.svg';
@@ -62,7 +62,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
       <p class="eyebrow">CONTACT AND SUPPORT</p>
       <h1>Questions? Just message us.</h1>
       <p class="lede">Pick a topic and send. Our team calls you back. Or chat with us on WhatsApp.</p>
-      <a class="wa" href={whatsappUrl}><Fragment set:html={waGlyph} />Message us on WhatsApp</a>
+      <a class="wa" href={whatsappPlainUrl}><Fragment set:html={waGlyph} />Message us on WhatsApp</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>
     </div>
   </section>
@@ -127,7 +127,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
       </div>
       <a class="send" id="c-send" href={whatsappUrl}><Fragment set:html={sendGlyph} />{leadsOn ? 'Send to our team' : 'Send on WhatsApp'}</a>
       <p class="fine">{leadsOn ? 'Our team gets your request. We call you on your mobile number.' : 'WhatsApp opens with your message written. You check it, then tap send.'}</p>
-      {leadsOn && <a class="link" id="c-wa-link" href={whatsappUrl}>Or chat with us on WhatsApp →</a>}
+      {leadsOn && <a class="link" id="c-wa-link" href={whatsappPlainUrl}>Or chat with us on WhatsApp →</a>}
       <a class="link" href={`${base}for-businesses/`}>Business customer? Your account manager helps you →</a>
     </div>
   </section>
@@ -170,7 +170,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
     <div class="col">
       <h2>Three ways to reach us</h2>
       <ul class="ways">
-        <li><a class="way" href={whatsappUrl}>
+        <li><a class="way" href={whatsappPlainUrl}>
           <span class="ico ico-wa"><Fragment set:html={waGlyph} /></span>
           <span><span class="t">WhatsApp</span><span class="s">{phoneDisplay} · fastest reply</span></span>
           <Fragment set:html={chevron} /></a></li>

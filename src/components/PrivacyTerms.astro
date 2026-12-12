@@ -5,15 +5,15 @@
 // Claims (D179): no timer, no "on time", no testing-body names (D24), no monthly total (D91), no bank details (D127), no customer data.
 import Base from '../layouts/Base.astro';
 import CallIcon from './CallIcon.astro';
-import { phoneDisplay, phoneTel, whatsappUrl, isProduction } from '../data/site';
+import { phoneDisplay, phoneTel, whatsappUrl, whatsappPlainUrl, isProduction } from '../data/site';
 import { leadsOn } from '../lib/leads';
 interface Props { current: 'privacy' | 'terms' }
 const { current } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const preview = !isProduction;
 const updated = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Toronto' });
-const ask = `${whatsappUrl}?text=${encodeURIComponent('Hi Glacial, I have a question about my details.')}`;
-const askGeneral = `${whatsappUrl}?text=${encodeURIComponent('Hi Glacial, I have a question.')}`;
+const ask = whatsappPlainUrl;
+const askGeneral = whatsappPlainUrl;
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
 const icons = {
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',

@@ -11,7 +11,7 @@ import StepList from '../components/StepList.astro';
 import WayMotion from '../components/WayMotion.astro';
 import '../styles/tiles.css';
 import '../styles/motion.css';
-import { whatsappUrl, phoneDisplay, phoneTel } from '../data/site';
+import { whatsappUrl, whatsappPlainUrl, phoneDisplay, phoneTel } from '../data/site';
 import { leadsOn } from '../lib/leads';
 import truck from '../assets/home/truck.jpg';
 import rider from '../assets/home/rider.jpg';
@@ -24,7 +24,7 @@ const poly = (pts: number[][]) => `polygon(${pts.map(([x, y]) => `${u(x)} ${u(y)
 const truckClip = poly([[30,268],[30,170],[40,140],[58,112],[108,108],[110,82],[234,82],[238,96],[246,108],[258,117],[272,122],[287,124],[300,122],[308,120],[308,268]]);
 const scootClip = poly([[58,280],[58,100],[84,100],[86,28],[132,28],[134,60],[166,58],[166,24],[214,24],[222,60],[232,112],[252,118],[268,140],[290,170],[306,200],[306,280]]);
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
-const waDelivery = 'https://wa.me/923111125124?text=' + encodeURIComponent('Hi Glacial, I have a question about delivery.');
+const waDelivery = whatsappPlainUrl;
 const steps = [
   'Check your area|Type it in below. The answer shows right away.',
   'Send your order on this site|Your bottles and your address.',
