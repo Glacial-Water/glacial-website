@@ -257,8 +257,8 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
   // D283: with the leads address set, the order goes to the leads sheet; otherwise only the pre-filled WhatsApp message the visitor chooses to send.
   const P = { deposit: 1300, exchange: 650, weekly: 260, express: 280, walk: 200, offer: 100 };
   const WA = 'https://wa.me/923111125124';
-  // D347: the opening line of the pre-filled WhatsApp message, kept as it is live today. ONE place to swap it when Customer Engagement's approved set arrives.
-  const OPENING = { first: 'Hi Glacial, I’d like to place my first order.', returning: 'Hi Glacial, I’d like to order water. I already have Glacial bottles.' };
+  // D347 / D353 (f): the opening line of the pre-filled WhatsApp message, locked by Umer 11 Dec 16:28 (Customer Engagement's set). ONE place to change it.
+  const OPENING = 'Hi Glacial Water, I just sent my order form on your website';
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const rs = (n: number) => 'Rs ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const bottles = (n: number) => (n === 1 ? '1 bottle' : n + ' bottles');
@@ -326,7 +326,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     // WhatsApp message (delivery only); walk-in needs no order
     const href = $('sendHref') as HTMLAnchorElement;
     if (isDelivery) {
-      const m = [isFirst ? OPENING.first : OPENING.returning];
+      const m = [OPENING];
       if (isFirst && nNew > 0) m.push('New bottle (refundable deposit) × ' + nNew + ' — ' + rs(P.deposit * nNew));
       if (isFirst && nEx > 0) m.push('Exchange my bottle × ' + nEx + ' — ' + rs(P.exchange * nEx) + ' (by condition)');
       m.push(wayLine[0] + ' — ' + wayLine[1]);
