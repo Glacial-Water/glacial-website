@@ -5,11 +5,11 @@ export const whatsappNumber = '923111125124';
 
 export const shortlinks = [
   // [short address, the locked opening line, exactly as Marketing supplies it]
-  ['/wa/g-dha', ''],      // Google listing, DHA Phase 1 shop - LINE FROM MARKETING NOT YET IN
-  ['/wa/g-jt', ''],       // Google listing, Johar Town shop - LINE FROM MARKETING NOT YET IN
-  ['/wa/fb', ''],         // Facebook page - LINE FROM MARKETING NOT YET IN
-  ['/wa/ig', ''],         // Instagram - LINE FROM MARKETING NOT YET IN
-  ['/wa/ad-offers', ''],  // Offers advert - LINE FROM MARKETING NOT YET IN
+  ['/wa/g-dha', 'Hi Glacial Water, I found your DHA shop on Google Maps. Please share your service details'],  // Google listing, DHA Phase 1 shop; line from Marketing 14 Dec 07:24
+  ['/wa/g-jt', 'Hi Glacial Water, I found your Johar Town shop on Google Maps. Please share your service details'],  // Google listing, Johar Town shop; line from Marketing 14 Dec 07:24
+  ['/wa/fb', 'Hi Glacial Water, I found your Facebook page. Please share your service details'],  // Facebook page; line from Marketing 14 Dec 07:24
+  ['/wa/ig', 'Hi Glacial Water, I found your Instagram page. Please share your service details'],  // Instagram; line from Marketing 14 Dec 07:24
+  ['/wa/ad-offers', 'Hi Glacial Water, I saw your parties and events advert on Facebook. Please share your service details'],  // Offers advert; line from Marketing 14 Dec 07:24
 ];
 
 // Returns the _redirects lines (both with and without the trailing slash) and the list of short links skipped for an empty line.
