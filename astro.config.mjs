@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { redirects } from './src/data/redirects.mjs';
+import { shortlinkRules } from './src/data/shortlinks.mjs';
 
 // Two targets, one codebase (D188 a):
 //  - preview (default): GitHub Pages under /glacial-website/, every page noindex, robots.txt disallows all (D45).
@@ -17,7 +18,10 @@ const writeRedirects = {
       // D237: the old site also answered at /index.php/<page>/ - same targets, plus /index.php and /index.php/ to Home.
       const pairs = [...redirects, ...redirects.map(([from, to]) => ['/index.php' + from, to]), ['/index.php/', '/']];
       const lines = pairs.flatMap(([from, to]) => [`${from} ${to} 301`, `${from.replace(/\/$/, '')} ${to} 301`]);
-      await writeFile(fileURLToPath(new URL('_redirects', dir)), lines.join('\n') + '\n');
+      // D359: WhatsApp short links (302, temporary). A link whose line is empty is NOT written; the build says so.
+      const { rules, skipped } = shortlinkRules();
+      if (skipped.length) console.warn(`[short links] NOT written, line from Marketing still empty: ${skipped.join(', ')}`);
+      await writeFile(fileURLToPath(new URL('_redirects', dir)), [...rules, ...lines].join('\n') + '\n');
     },
   },
 };
