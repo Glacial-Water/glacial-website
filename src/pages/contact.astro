@@ -231,12 +231,14 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
 
   // The slip shows what the team receives; the same words build the pre-filled WhatsApp message to the one number on record (D5) for the fallback link.
   const WA = 'https://wa.me/923111125124';
+  // D347: the opening words of the pre-filled WhatsApp message, kept as they are live today (the topic follows). ONE place to swap when Customer Engagement's approved set arrives.
+  const OPENING = 'Hi Glacial, I need help with: ';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const topics = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic'));
   let topic = '';
   const val = (id: string) => ($(id) as HTMLInputElement).value.trim();
   function render() {
-    const msg = 'Hi Glacial, I need help with: ' + (topic || '[pick a topic]') +
+    const msg = OPENING + (topic || '[pick a topic]') +
       '\nName: ' + (val('c-name') || '[name]') +
       (val('c-mobile') ? '\nMobile: ' + val('c-mobile') : '') +
       (val('c-wa') ? '\nWhatsApp: ' + val('c-wa') : '') +
@@ -271,6 +273,15 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
     collect: () => ({ name: val('c-name'), mobile: val('c-mobile'), whatsapp: val('c-wa'), email: val('c-mail'),
       details: 'Help with: ' + (topic || 'not picked') + (val('c-msg') ? ' | ' + val('c-msg').replace(/\s+/g, ' ') : '') }),
     hide: () => Array.from(cHost.querySelectorAll<HTMLElement>('.topics, .fields, .preview-label, .slip, .fine, #c-wa-link')).concat(cSend),
+    // D347: the screen after a send, as drawn on the ContactSent artboard
+    sent: {
+      headline: 'Your request is with our team.',
+      sub: 'Nothing more to do. We call you on your mobile number.',
+      slipTitle: 'Your request',
+      rows: () => [['Topic', topic], ['Name', val('c-name')], ['Mobile (we call you on this)', val('c-mobile')], ['WhatsApp', val('c-wa')], ['Your question', val('c-msg')]],
+      steps: ['Our team has your request.', 'We call you on your mobile number.', 'Your answer, from a real person.'],
+      optionalLine: 'Your request is already with us. Want to chat as well? One tap opens WhatsApp with your request typed out.',
+    },
   });
   if (leadsOn) ($('c-msg') as unknown as HTMLTextAreaElement).maxLength = 900; // leaves room for the topic in the one 'details' line (1,000 cap)
   render();

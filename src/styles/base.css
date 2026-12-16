@@ -54,3 +54,39 @@ button.wa, a.wa { cursor: pointer; }
 .lead-sent p { margin: 0 0 8px; }
 .lead-sent .lead-hours { font-size: 14px; opacity: 0.85; }
 .lead-sent:focus { outline: none; }
+
+/* D347: the screen after a successful send (Order, Contact, For businesses quote), drawn as OrderSent / ContactSent / QuoteSent. */
+.sent { padding: 8px 0 4px; color: var(--ink); scroll-margin-top: 70px; }
+.sent:focus { outline: none; }
+.sent h2, .sent h3, .sent p { color: inherit; }
+.sent-band { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 20px 24px; background: var(--navy); border-radius: var(--radius-md); }
+.sent-ring { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 999px; background: var(--water-200); box-shadow: 0 0 0 8px rgba(185, 220, 238, 0.22); }
+.sent .sent-h { margin: 22px 0 0; font-size: var(--h1-size); line-height: var(--h1-line); font-weight: 700; color: #fff; }
+.sent .sent-sub { margin: 10px 0 0; font-size: 17px; line-height: 26px; color: var(--water-200); }
+.sent-slip { margin-top: 24px; padding: 16px; background: var(--water-50); border-radius: var(--radius-md); }
+.sent .sent-t { margin: 0; font-size: var(--h2-size); line-height: var(--h2-line); font-weight: 700; color: var(--navy); }
+.sent-rows { margin: 10px 0 0; }
+.sent-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--water-200); }
+.sent-row dt { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.sent-row dd { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; color: var(--navy); text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.sent-next { margin-top: 20px; }
+.sent-steps { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.sent-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.sent-dot { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; box-sizing: border-box; border-radius: 999px; background: #fff; border: 2px solid var(--navy); color: var(--navy); font-size: 15px; line-height: 20px; font-weight: 700; }
+.sent-dot.on { background: var(--navy); color: #fff; }
+.sent-step { padding-top: 4px; font-size: 17px; line-height: 24px; color: var(--navy); }
+.sent-step.on { font-weight: 700; }
+.sent-opt { margin-top: 24px; }
+.sent-dash { padding: 16px; border: 2px dashed var(--water-200); border-radius: var(--radius-md); }
+.sent-pill { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; box-sizing: border-box; border-radius: 999px; background: var(--water-50); color: var(--navy); font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 0.06em; }
+.sent .sent-q { margin: 10px 0 0; font-size: 19px; line-height: 26px; font-weight: 700; color: var(--navy); }
+.sent .sent-p { margin: 6px 0 0; font-size: 16px; line-height: 24px; color: var(--navy); }
+.sent-wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; box-sizing: border-box; margin-top: 14px; padding: 0 18px; border-radius: var(--radius-md); background: var(--whatsapp); color: var(--on-whatsapp); font-size: var(--button-whatsapp-size); line-height: var(--button-whatsapp-line); font-weight: 700; text-decoration: none; }
+.sent-wa:hover { background: var(--whatsapp-hover); color: var(--on-whatsapp); }
+.sent .sent-skip { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); text-align: center; }
+.sent .sent-lab { margin: 18px 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-muted); }
+.sent-bubble { padding: 12px 14px; box-sizing: border-box; background: #e7f6ee; border: 1px solid #b7dfc9; border-radius: 4px 14px 14px 14px; font-size: 15px; line-height: 22px; color: var(--navy); display: flex; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
+.sent-bubble p { margin: 0; }
+.sent-out { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.sent-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; box-sizing: border-box; border: 1px solid var(--navy); border-radius: var(--radius-md); background: #fff; color: var(--navy); font-size: 17px; line-height: 24px; font-weight: 700; text-decoration: none; }
+.sent a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

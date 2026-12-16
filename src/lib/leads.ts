@@ -1,6 +1,7 @@
 // D283 / D285: one shared way for the six forms to send a request to the leads sheet.
 // While leadEndpoint is empty nothing here does anything and every form behaves as before (WhatsApp).
 import { leadEndpoint, leadReplyReadable, hoursLine, phoneDisplay, phoneTel } from '../data/site';
+import { buildSentBox, type SentBoxConfig } from './sentBox';
 
 export const leadsOn = leadEndpoint !== '';
 const MAX = 1000; // the receiving end drops anything longer than this, so the page never sends it
@@ -55,6 +56,8 @@ export type LeadWiring = {
   /** the state is inserted before this element (or at the end of `host`) */
   host: HTMLElement;
   before?: HTMLElement | null;
+  /** D347: when given, a successful send shows the drawn screen (tick band, slip, optional WhatsApp) instead of the plain box */
+  sent?: SentBoxConfig;
 };
 
 export function wireLead(w: LeadWiring) {
@@ -125,14 +128,19 @@ export function wireLead(w: LeadWiring) {
     (window as any).dataLayer.push({ event: 'site_form_sent', form_kind: w.kind }); // the form's kind only: no name, number, email or address
     w.hide().forEach((n) => { n.hidden = true; });
     trapWrap.hidden = true; fallbackNote.hidden = true; consent.hidden = true;
-    const box = document.createElement('div');
-    box.className = 'lead-sent';
-    box.setAttribute('role', 'status');
-    box.tabIndex = -1;
-    const h = document.createElement('h2'); h.textContent = 'We have your request';
-    const p = document.createElement('p'); p.textContent = 'Our team will call you on ' + (fields.mobile || '').trim() + ' to confirm the details.';
-    const hrs = document.createElement('p'); hrs.className = 'lead-hours'; hrs.textContent = hoursLine;
-    box.append(h, p, hrs);
+    let box: HTMLElement;
+    if (w.sent) {
+      box = buildSentBox(w.sent, w.button.href); // D347: the drawn screen; the pre-filled WhatsApp link is the one this form already builds
+    } else {
+      box = document.createElement('div');
+      box.className = 'lead-sent';
+      box.setAttribute('role', 'status');
+      box.tabIndex = -1;
+      const h = document.createElement('h2'); h.textContent = 'We have your request';
+      const p = document.createElement('p'); p.textContent = 'Our team will call you on ' + (fields.mobile || '').trim() + ' to confirm the details.';
+      const hrs = document.createElement('p'); hrs.className = 'lead-hours'; hrs.textContent = hoursLine;
+      box.append(h, p, hrs);
+    }
     if (w.before) w.before.before(box); else w.host.append(box);
     box.focus();
   });

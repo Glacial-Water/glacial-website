@@ -257,6 +257,8 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
   // D283: with the leads address set, the order goes to the leads sheet; otherwise only the pre-filled WhatsApp message the visitor chooses to send.
   const P = { deposit: 1300, exchange: 650, weekly: 260, express: 280, walk: 200, offer: 100 };
   const WA = 'https://wa.me/923111125124';
+  // D347 / D353 (f): the opening line of the pre-filled WhatsApp message, locked by Umer 11 Dec 16:28 (Customer Engagement's set). ONE place to change it.
+  const OPENING = 'Hi Glacial Water, I just sent my order form on your website';
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const rs = (n: number) => 'Rs ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const bottles = (n: number) => (n === 1 ? '1 bottle' : n + ' bottles');
@@ -324,7 +326,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     // WhatsApp message (delivery only); walk-in needs no order
     const href = $('sendHref') as HTMLAnchorElement;
     if (isDelivery) {
-      const m = [isFirst ? 'Hi Glacial, I’d like to place my first order.' : 'Hi Glacial, I’d like to order water. I already have Glacial bottles.'];
+      const m = [OPENING];
       if (isFirst && nNew > 0) m.push('New bottle (refundable deposit) × ' + nNew + ' — ' + rs(P.deposit * nNew));
       if (isFirst && nEx > 0) m.push('Exchange my bottle × ' + nEx + ' — ' + rs(P.exchange * nEx) + ' (by condition)');
       m.push(wayLine[0] + ' — ' + wayLine[1]);
@@ -378,6 +380,20 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     inputs: ['o-name', 'o-phone', 'o-wa', 'o-addr', 'o-mail'], required: ['o-phone', 'o-mail'], mobileId: 'o-phone',
     collect: () => ({ name: val('o-name'), mobile: val('o-phone'), whatsapp: val('o-wa'), email: val('o-mail'), address: val('o-addr'), details }),
     hide: () => [$('details'), ...Array.from($('sendHref').closest('.col')!.children).filter((c) => !c.matches('.summary')) as HTMLElement[]],
+    // D347: the screen after a send, as drawn on the OrderSent artboard
+    sent: {
+      headline: 'Your order is with our team.',
+      sub: 'Nothing more to do. We call you to confirm your delivery day and time.',
+      slipTitle: 'Your order',
+      rows: () => {
+        const parts: string[] = [];
+        if (who === 'first') { if (nNew > 0) parts.push(nNew + ' new ' + (nNew === 1 ? 'bottle' : 'bottles')); if (nEx > 0) parts.push(nEx + (nEx === 1 ? ' exchange' : ' exchanges')); }
+        else parts.push(bottles(nFill));
+        return [['Bottles', parts.join(', ')], ['How you get it', way === 'weekly' ? 'Weekly' : 'Express'], ['Name', val('o-name')], ['Mobile (we call you on this)', val('o-phone')], ['Delivery address', val('o-addr')]];
+      },
+      steps: ['Our team has your order.', 'We call you to confirm your delivery day and time.', 'Certified water at your door.'],
+      optionalLine: 'Your order is already with us. Want a copy in a chat? One tap opens WhatsApp with your order typed out.',
+    },
   });
   render();
   armMotion(); // D147: the way-tile pictures play once in view (src/lib/motion.ts)
