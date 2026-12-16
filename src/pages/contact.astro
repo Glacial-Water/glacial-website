@@ -18,6 +18,7 @@ const sendGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" s
 const chevron = '<svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const pin = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0a6f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const shops = ['32/5 Block A, DHA Phase 1, Lahore', '358-E, Johar Town, Near Allah Hu Chowk, Lahore'];
+const mapPin = '<svg width="34" height="42" viewBox="0 0 24 30" aria-hidden="true" focusable="false" style="display:block;margin-top:2px"><path d="M12 29s-9-8-9-16a9 9 0 0 1 18 0c0 8-9 16-9 16z" fill="#1a2a5b" stroke="#ffffff" stroke-width="1.5"/><circle cx="12" cy="13" r="3.6" fill="#ffffff"/></svg>';
 const mapUrl = (a: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
 const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
 ---
@@ -211,6 +212,32 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
           </li>
         ))}
       </ul>
+      <!-- MAP (D346, D364): the artboard's own drawn picture as inline SVG. No map service, key, fetched picture, script or other host; inline, so no lazy loading. The pins open the same addresses as the Directions links above. -->
+      <div class="map-wrap">
+        <div class="map" role="group" aria-label="Map of our two shops in Lahore">
+          <svg viewBox="0 0 351 240" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" focusable="false">
+            <rect width="351" height="240" class="m-bg" />
+            <path d="M0 40 C60 52 110 20 170 34 S300 60 351 36 L351 0 L0 0Z" class="m-park" />
+            <path d="M-10 214 C70 196 120 232 200 212 S310 190 360 218 L360 250 L-10 250Z" class="m-park" />
+            <path d="M176 -10 C170 60 186 110 176 170 S172 230 178 250" class="m-river" />
+            <path d="M-10 118 L360 96" class="m-road10" />
+            <path d="M-10 168 C90 160 250 176 360 150" class="m-road8" />
+            <path d="M70 -10 L96 250" class="m-road8" />
+            <path d="M262 -10 L238 250" class="m-road8" />
+            <path d="M20 70 L170 84 M190 78 L340 68 M24 200 L168 190 M190 196 L340 206" class="m-road5" />
+            <path d="M-10 118 L360 96 M70 -10 L96 250 M262 -10 L238 250" class="m-edge" />
+          </svg>
+          <a class="m-pin m-johar" href={mapUrl(shops[1])} target="_blank" rel="noopener" aria-label="Johar Town shop: open directions in Google Maps">
+            <span class="m-tag">Johar Town</span>
+            <Fragment set:html={mapPin} />
+          </a>
+          <a class="m-pin m-dha" href={mapUrl(shops[0])} target="_blank" rel="noopener" aria-label="DHA Phase 1 shop: open directions in Google Maps">
+            <span class="m-tag">DHA Phase 1</span>
+            <Fragment set:html={mapPin} />
+          </a>
+        </div>
+        <p class="map-note">Tap a pin for directions.</p>
+      </div>
     </div>
   </section>
 
@@ -288,6 +315,22 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
 </script>
 
 <style>
+  /* MAP (D346, D364): as drawn on the Contact artboard; colours are tokens where one exists */
+  .map-wrap { margin-top: 18px; }
+  .map { position: relative; width: 100%; height: 240px; box-sizing: border-box; border: 1px solid var(--water-200); border-radius: var(--radius-md); overflow: hidden; background: var(--water-50); }
+  .map svg { position: absolute; inset: 0; display: block; }
+  .m-bg { fill: var(--water-50); }
+  .m-park { fill: #dcefe3; }
+  .m-river { fill: none; stroke: var(--water-200); stroke-width: 16; stroke-linecap: round; }
+  .m-road10 { fill: none; stroke: #fff; stroke-width: 10; }
+  .m-road8 { fill: none; stroke: #fff; stroke-width: 8; }
+  .m-road5 { fill: none; stroke: #fff; stroke-width: 5; }
+  .m-edge { fill: none; stroke: #d3e6f1; stroke-width: 1; }
+  .m-pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; min-width: 44px; min-height: 44px; text-decoration: none; }
+  .m-johar { left: 25%; top: 150px; }
+  .m-dha { left: 75%; top: 128px; }
+  .m-tag { padding: 6px 10px; background: #fff; border: 1px solid var(--water-200); border-radius: var(--radius-sm); font-size: 14px; line-height: 18px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .map-note { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
   .col { width: 100%; max-width: var(--grid-phone-max); margin: 0 auto; padding: 0 var(--space-5); }
   .band { padding: 32px 0; }
   .navy { background: var(--navy); color: var(--on-navy); }
