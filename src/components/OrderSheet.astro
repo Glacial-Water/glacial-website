@@ -2,13 +2,13 @@
 // Shared order sheet (replaceable). Opens from any element with [data-open-order].
 // Uses the browser's own <dialog>: Escape closes it, focus returns to the button that opened it.
 import CallIcon from './CallIcon.astro';
-import { phoneDisplay, phoneTel, whatsappUrl } from '../data/site';
+import { phoneDisplay, phoneTel, whatsappPlainUrl } from '../data/site';
 ---
 <dialog id="order-sheet" class="order-sheet" aria-labelledby="order-title">
   <div class="handle" aria-hidden="true"></div>
   <h2 id="order-title">Order water</h2>
   <p class="lead">Pick whichever is easier for you.</p>
-  <a class="wa" href={whatsappUrl}>
+  <a class="wa" href={whatsappPlainUrl}>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>
     <span><b>WhatsApp</b><small>Message us — fastest reply</small></span>
   </a>
