@@ -260,6 +260,8 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
   const WA = 'https://wa.me/923111125124';
   // D347: the opening words of the pre-filled WhatsApp message, kept as they are live today (the topic follows). ONE place to swap when Customer Engagement's approved set arrives.
   const OPENING = 'Hi Glacial, I need help with: ';
+  // D364: Umer's locked line, used ONLY on the screen after a successful send (the optional "Also send it on WhatsApp" button). It must never open from a link a visitor can tap before sending.
+  const SENT_OPENING = 'Hi Glacial Water, I just sent the Contact form on your website';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const topics = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic'));
   let topic = '';
@@ -299,6 +301,9 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
     inputs: ['c-name', 'c-mobile', 'c-wa', 'c-mail', 'c-msg'], required: ['c-mobile'], mobileId: 'c-mobile',
     collect: () => ({ name: val('c-name'), mobile: val('c-mobile'), whatsapp: val('c-wa'), email: val('c-mail'),
       details: 'Help with: ' + (topic || 'not picked') + (val('c-msg') ? ' | ' + val('c-msg').replace(/\s+/g, ' ') : '') }),
+    sentWaHref: () => WA + '?text=' + encodeURIComponent(SENT_OPENING +
+      (topic ? '\nTopic: ' + topic : '') + '\nName: ' + (val('c-name') || '[name]') + (val('c-mobile') ? '\nMobile: ' + val('c-mobile') : '') +
+      (val('c-wa') ? '\nWhatsApp: ' + val('c-wa') : '') + (val('c-msg') ? '\n\n' + val('c-msg') : '')),
     hide: () => Array.from(cHost.querySelectorAll<HTMLElement>('.topics, .fields, .preview-label, .slip, .fine, #c-wa-link')).concat(cSend),
     // D347: the screen after a send, as drawn on the ContactSent artboard
     sent: {

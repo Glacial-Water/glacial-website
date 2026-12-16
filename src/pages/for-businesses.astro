@@ -253,6 +253,8 @@ const steps = [
   const WA = 'https://wa.me/923111125124';
   // D347: the opening words of the pre-filled WhatsApp message, kept as they are live today (the business name follows). ONE place to swap when Customer Engagement's approved set arrives.
   const OPENING = 'Business quote: ';
+  // D364: Umer's locked line, used ONLY on the screen after a successful send. It must never open from a link a visitor can tap before sending.
+  const SENT_OPENING = 'Hi Glacial Water, I just sent a business quote request on your website';
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const val = (id: string) => (($(id) as HTMLInputElement).value || '').trim();
   // Minimum 2 (weekly subscription, D42); the picture shows up to 16, then "+ N more". No monthly total (D91).
@@ -311,6 +313,12 @@ const steps = [
       const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
       return { name: val('b-name'), mobile: val('b-phone'), whatsapp: val('b-wa'), email: val('b-mail'), area: val('b-area'),
         details: 'Business: ' + (val('b-biz') || 'not given') + ' | Bottles a week: ' + count + ' | Best days: ' + (picked.length ? picked.join(', ') : 'to discuss') };
+    },
+    sentWaHref: () => {
+      const wa = val('b-wa');
+      const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
+      return WA + '?text=' + encodeURIComponent(SENT_OPENING + '\nBusiness: ' + (val('b-biz') || '[business]') + '\nName: ' + (val('b-name') || '[name]') + '\nMobile: ' + (val('b-phone') || '[mobile]') + (wa ? '\nWhatsApp: ' + wa : '') +
+        '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss'));
     },
     hide: () => [$('b-send'), ...Array.from(bHost.querySelectorAll<HTMLElement>('.ask, .qbox, .fields, .foot:not(#b-express-note)'))],
     // D347: the screen after a send, as drawn on the QuoteSent artboard

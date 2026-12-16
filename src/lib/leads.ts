@@ -58,6 +58,8 @@ export type LeadWiring = {
   before?: HTMLElement | null;
   /** D347: when given, a successful send shows the drawn screen (tick band, slip, optional WhatsApp) instead of the plain box */
   sent?: SentBoxConfig;
+  /** D364: the link behind the optional WhatsApp button on the screen after a SUCCESSFUL send (opens with the locked "I just sent" line). The button's own link, and the "Message us on WhatsApp" link shown when a send fails, stay the pre-send message. */
+  sentWaHref?: () => string;
 };
 
 export function wireLead(w: LeadWiring) {
@@ -130,7 +132,7 @@ export function wireLead(w: LeadWiring) {
     trapWrap.hidden = true; fallbackNote.hidden = true; consent.hidden = true;
     let box: HTMLElement;
     if (w.sent) {
-      box = buildSentBox(w.sent, w.button.href); // D347: the drawn screen; the pre-filled WhatsApp link is the one this form already builds
+      box = buildSentBox(w.sent, w.sentWaHref ? w.sentWaHref() : w.button.href); // D347: the drawn screen; D364: its WhatsApp link carries the "I just sent" line, which no other link may carry
     } else {
       box = document.createElement('div');
       box.className = 'lead-sent';
