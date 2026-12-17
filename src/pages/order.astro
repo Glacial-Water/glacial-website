@@ -253,12 +253,16 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
 <script>
   import { armMotion } from '../lib/motion';
   import { wireLead, leadsOn } from '../lib/leads';
+  import { whatsappPlainUrl } from '../data/site';
   // Prices: 00-INDEX D42/D63. Offer: D69/D115 b (WEB100, Rs 100 off the deposit, only with a new-bottle deposit on a delivery order).
   // D283: with the leads address set, the order goes to the leads sheet; otherwise only the pre-filled WhatsApp message the visitor chooses to send.
   const P = { deposit: 1300, exchange: 650, weekly: 260, express: 280, walk: 200, offer: 100 };
   const WA = 'https://wa.me/923111125124';
-  // D347 / D353 (f): the opening line of the pre-filled WhatsApp message, locked by Umer 11 Dec 16:28 (Customer Engagement's set). ONE place to change it.
-  const OPENING = 'Hi Glacial Water, I just sent my order form on your website';
+  // D364: the two lines every order link opened with until 16 Dec, for links a visitor can tap BEFORE sending (and when a send fails).
+  const OPENING = { first: 'Hi Glacial, I’d like to place my first order.', returning: 'Hi Glacial, I’d like to order water. I already have Glacial bottles.' };
+  // D347 / D353 (f) / D364: Umer's locked line, used ONLY on the screen after a successful send. ONE place to change it.
+  const SENT_OPENING = 'Hi Glacial Water, I just sent my order form on your website';
+  let sentHref = WA; // the link behind the optional WhatsApp button after a successful send
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const rs = (n: number) => 'Rs ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const bottles = (n: number) => (n === 1 ? '1 bottle' : n + ' bottles');
@@ -326,7 +330,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     // WhatsApp message (delivery only); walk-in needs no order
     const href = $('sendHref') as HTMLAnchorElement;
     if (isDelivery) {
-      const m = [OPENING];
+      const m = [isFirst ? OPENING.first : OPENING.returning];
       if (isFirst && nNew > 0) m.push('New bottle (refundable deposit) × ' + nNew + ' — ' + rs(P.deposit * nNew));
       if (isFirst && nEx > 0) m.push('Exchange my bottle × ' + nEx + ' — ' + rs(P.exchange * nEx) + ' (by condition)');
       m.push(wayLine[0] + ' — ' + wayLine[1]);
@@ -338,8 +342,9 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
       details = m.slice(1).filter((x) => !/^(Name|Mobile|WhatsApp|Delivery address|Email): /.test(x)).join(' | ');
       details = (isFirst ? 'First order | ' : 'Returning customer | ') + details;
       href.href = WA + '?text=' + encodeURIComponent(m.join('\n'));
+      sentHref = WA + '?text=' + encodeURIComponent([SENT_OPENING, ...m.slice(1)].join('\n'));
     } else {
-      href.href = WA;
+      href.href = whatsappPlainUrl; // D364 (3): walk-in "Ask us on WhatsApp" opens with the plain locked line (D353 a)
     }
     (document.getElementById('fab') as HTMLAnchorElement | null)?.setAttribute('href', href.href); // D150: the floating button opens this page's main message
 
@@ -380,6 +385,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     inputs: ['o-name', 'o-phone', 'o-wa', 'o-addr', 'o-mail'], required: ['o-phone', 'o-mail'], mobileId: 'o-phone',
     collect: () => ({ name: val('o-name'), mobile: val('o-phone'), whatsapp: val('o-wa'), email: val('o-mail'), address: val('o-addr'), details }),
     hide: () => [$('details'), ...Array.from($('sendHref').closest('.col')!.children).filter((c) => !c.matches('.summary')) as HTMLElement[]],
+    sentWaHref: () => sentHref,
     // D347: the screen after a send, as drawn on the OrderSent artboard
     sent: {
       headline: 'Your order is with our team.',
