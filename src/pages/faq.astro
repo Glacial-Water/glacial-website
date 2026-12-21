@@ -119,7 +119,7 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
                 <h3><button type="button" id={`fq-${it.id}`} aria-expanded={g.key === 'prices' && i === 0 ? 'true' : 'false'} aria-controls={`fa-${it.id}`}><span>{it.q}</span><Fragment set:html={chev} /></button></h3>
                 <div class="a" id={`fa-${it.id}`} role="region" aria-labelledby={`fq-${it.id}`} hidden={!(g.key === 'prices' && i === 0)}>
                   {it.body === '@q1' ? (
-                    <Fragment><div class="proof"><Image src={seal} alt="Stamp reading Quality Certified Every Month" width={196} loading="lazy" /><p>Yes. Glacial water is quality certified every month. Every report is on our Quality Certs page. Open any month.</p></div><a href={`${base}quality-certs/`} class="link">See the reports →</a></Fragment>
+                    <Fragment><div class="proof"><Image src={seal} alt="Stamp reading Quality Certified Every Month" width={196} loading="lazy" /><p>Yes. Glacial water is quality certified every month. Our published reports are on our Quality Certs page. Open any month.</p></div><a href={`${base}quality-certs/`} class="link">See the reports →</a></Fragment>
                   ) : it.body === '@q2' ? (
                     <div class="proof"><Image src={badgeChlorine} alt="" width={120} loading="lazy" /><p>No. Glacial water is chlorine-free. No chlorine taste, ever.</p></div>
                   ) : it.body === '@q4' ? (
