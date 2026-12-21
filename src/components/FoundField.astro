@@ -1,0 +1,25 @@
+---
+// D385 / D398: "How did you find us?" — ONE required single choice, the same on Order, Contact and For businesses (D107 b).
+// Drawn on the canvas as real radio buttons in a labelled group, 48px rows, the picked row tinted with a teal border. Nothing is pre-selected.
+// The six options are Marketing's words, exactly as given (D385 d). Not used on the area checks.
+interface Props { name: string }
+const { name } = Astro.props;
+const options = ['Google', 'Facebook', 'Instagram', 'A friend or family member', 'Saw the shop or a delivery vehicle', 'Other'];
+---
+<fieldset class="found" data-found={name}>
+  <legend>How did you find us? <span class="req">(pick one)</span></legend>
+  <div class="rows">
+    {options.map((o, i) => (
+      <label><input class="found-radio" type="radio" name={name} value={o} required={i === 0} />{o}</label>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .found { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .found legend { padding: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: var(--navy); }
+  .found .req { font-weight: 400; color: var(--ink-muted); }
+  .found .rows { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .found label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--ink-muted); border-radius: 10px; background: #fff; font-size: 17px; line-height: 24px; color: var(--navy); cursor: pointer; }
+  .found label:has(input:checked) { border-color: var(--glacier); background: var(--water-50); font-weight: 700; }
+  .found-radio { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--glacier); cursor: pointer; }
+</style>

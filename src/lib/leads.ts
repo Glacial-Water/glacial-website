@@ -8,7 +8,7 @@ export const leadsOn = leadEndpoint !== '';
 const MAX = 1000; // the receiving end drops anything longer than this, so the page never sends it
 
 export type LeadKind = 'order' | 'subscription' | 'business' | 'area-check' | 'help';
-export type LeadFields = { name?: string; mobile?: string; whatsapp?: string; email?: string; address?: string; area?: string; details?: string };
+export type LeadFields = { name?: string; mobile?: string; whatsapp?: string; email?: string; address?: string; area?: string; details?: string; found?: string };
 
 const el = (id: string) => document.getElementById(id) as HTMLInputElement | null;
 const clip = (v: string | undefined) => (v || '').trim().slice(0, MAX);
@@ -18,6 +18,8 @@ async function post(kind: LeadKind, f: LeadFields, trap: string): Promise<boolea
   body.set('form', kind);
   body.set('page', location.pathname);
   for (const k of ['name', 'mobile', 'whatsapp', 'email', 'address', 'area', 'details'] as const) body.set(k, clip(f[k]));
+  // D398: how the visitor says they found us, under the name the receiving end already takes. Only the three forms that ask send it (never the area checks).
+  if (f.found !== undefined) body.set('how_found', clip(f.found));
   // D385/D386: which advert brought the visitor, as their own fields. Never named 'source': the receiving end writes that itself.
   const c = campaignLabels();
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'click_id', 'landing_page'] as const) body.set(k, clip(c[k]));

@@ -13,6 +13,7 @@ import StepList from '../components/StepList.astro';
 import { phoneDisplay, phoneTel, whatsappPlainUrl } from '../data/site';
 import { leadsOn } from '../lib/leads';
 import BankDetails from '../components/BankDetails.astro';
+import FoundField from '../components/FoundField.astro';
 import seal from '../assets/home/seal.png';
 const base = import.meta.env.BASE_URL;
 const waGlyph = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/></svg>';
@@ -230,6 +231,7 @@ const steps = [
           <input id="b-area" type="text" autocomplete="address-level3" placeholder="For example, Johar Town" aria-describedby="b-area-answer" />
           <div class="area-live" id="b-area-answer" role="status" aria-live="polite" aria-atomic="true"></div>
         </div>
+        <FoundField name="b-found" />
       </div>
       <p class="foot">We call you back with your price.</p>
       <a class="wa" id="b-send" href={WA}><Fragment set:html={waGlyph} />Send my quote request</a>
@@ -250,6 +252,7 @@ const steps = [
 <script>
   import { lookupArea } from '../lib/areaMatch';
   import { wireLead } from '../lib/leads';
+  import { foundValue, onFound, guardFound } from '../lib/found';
   const WA = 'https://wa.me/923111125124';
   // D347: the opening words of the pre-filled WhatsApp message, kept as they are live today (the business name follows). ONE place to swap when Customer Engagement's approved set arrives.
   const OPENING = 'Business quote: ';
@@ -266,7 +269,8 @@ const steps = [
     const wa = val('b-wa');
     const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
     const msg = OPENING + (val('b-biz') || '[business]') + '\nName: ' + (val('b-name') || '[name]') + '\nMobile: ' + (val('b-phone') || '[mobile]') + (wa ? '\nWhatsApp: ' + wa : '') +
-      '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss');
+      '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss') +
+      '\nHow I found Glacial: ' + (foundValue('b-found') || '[pick one]'); // D398: as drawn on the canvas
     ($('b-send') as HTMLAnchorElement).href = WA + '?text=' + encodeURIComponent(msg);
   }
   function render() {
@@ -282,6 +286,7 @@ const steps = [
   $('b-less').addEventListener('click', () => { count = Math.max(MIN, count - 1); render(); });
   $('b-more').addEventListener('click', () => { count = Math.min(MAX, count + 1); render(); });
   ['b-biz', 'b-name', 'b-phone', 'b-wa', 'b-area'].forEach((id) => $(id).addEventListener('input', links));
+  onFound('b-found', links);
   // Area answer: the same words and look as Home (D96 a, D118, D120), the one shared rule set (D125 b).
   const answer = $('b-area-answer');
   let timer: number | undefined;
@@ -306,19 +311,20 @@ const steps = [
   });
   // D283 / D285: with the leads address set, the quote button sends a request to the leads sheet instead of opening WhatsApp.
   const bHost = $('b-send').closest('.col') as HTMLElement;
+  guardFound($('b-send'), 'b-found'); // D398: an answer is required before a quote request goes or WhatsApp opens
   wireLead({
     kind: 'business', button: $('b-send') as HTMLAnchorElement, host: bHost, before: document.getElementById('b-express-note'),
     inputs: ['b-biz', 'b-name', 'b-phone', 'b-wa', 'b-mail', 'b-area'], required: ['b-phone', 'b-mail'], mobileId: 'b-phone',
     collect: () => {
       const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
-      return { name: val('b-name'), mobile: val('b-phone'), whatsapp: val('b-wa'), email: val('b-mail'), area: val('b-area'),
+      return { name: val('b-name'), mobile: val('b-phone'), whatsapp: val('b-wa'), email: val('b-mail'), area: val('b-area'), found: foundValue('b-found'),
         details: 'Business: ' + (val('b-biz') || 'not given') + ' | Bottles a week: ' + count + ' | Best days: ' + (picked.length ? picked.join(', ') : 'to discuss') };
     },
     sentWaHref: () => {
       const wa = val('b-wa');
       const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
       return WA + '?text=' + encodeURIComponent(SENT_OPENING + '\nBusiness: ' + (val('b-biz') || '[business]') + '\nName: ' + (val('b-name') || '[name]') + '\nMobile: ' + (val('b-phone') || '[mobile]') + (wa ? '\nWhatsApp: ' + wa : '') +
-        '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss'));
+        '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss') + '\nHow I found Glacial: ' + (foundValue('b-found') || '[pick one]'));
     },
     hide: () => [$('b-send'), ...Array.from(bHost.querySelectorAll<HTMLElement>('.ask, .qbox, .fields, .foot:not(#b-express-note)'))],
     // D347: the screen after a send, as drawn on the QuoteSent artboard

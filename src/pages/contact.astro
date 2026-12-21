@@ -10,6 +10,7 @@ import CallIcon from '../components/CallIcon.astro';
 import { phoneDisplay, phoneTel, whatsappUrl, whatsappPlainUrl } from '../data/site';
 import { leadsOn } from '../lib/leads';
 import BankDetails from '../components/BankDetails.astro';
+import FoundField from '../components/FoundField.astro';
 import shop from '../assets/home/shop.svg';
 import rosette from '../assets/home/rosette.png';
 const base = import.meta.env.BASE_URL;
@@ -111,6 +112,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
         <div class="field"><label for="c-wa">WhatsApp number <span>(if different)</span></label><input id="c-wa" type="tel" inputmode="tel" placeholder="03XX-XXXXXXX" /></div>
         {leadsOn && <div class="field"><label for="c-mail">Email <span>(optional, for a confirmation)</span></label><input id="c-mail" type="email" autocomplete="email" /></div>}
         <div class="field"><label for="c-msg">Your question <span>(optional)</span></label><textarea id="c-msg" rows="3"></textarea></div>
+        <FoundField name="c-found" />
       </div>
 
       <p class="preview-label">Your request</p>
@@ -124,6 +126,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
         <div class="slip-r"><span class="slip-k">Name</span><span class="slip-v" id="s-name"></span></div>
         <div class="slip-r"><span class="slip-k">Mobile (we call you on this)</span><span class="slip-v" id="s-mobile"></span></div>
         <div class="slip-r"><span class="slip-k">WhatsApp</span><span class="slip-v" id="s-wa"></span></div>
+        <div class="slip-r"><span class="slip-k">How you found us</span><span class="slip-v" id="s-found"></span></div>
         <div class="slip-r"><span class="slip-k">Your question</span><span class="slip-v" id="s-msg"></span></div>
       </div>
       <a class="send" id="c-send" href={whatsappUrl}><Fragment set:html={sendGlyph} />{leadsOn ? 'Send to our team' : 'Send on WhatsApp'}</a>
@@ -254,6 +257,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
 <script>
   import { armMotion } from '../lib/motion';
   import { wireLead, leadsOn } from '../lib/leads';
+  import { foundValue, onFound, guardFound } from '../lib/found';
   armMotion();
 
   // The slip shows what the team receives; the same words build the pre-filled WhatsApp message to the one number on record (D5) for the fallback link.
@@ -271,6 +275,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
       '\nName: ' + (val('c-name') || '[name]') +
       (val('c-mobile') ? '\nMobile: ' + val('c-mobile') : '') +
       (val('c-wa') ? '\nWhatsApp: ' + val('c-wa') : '') +
+      '\nHow I found Glacial: ' + (foundValue('c-found') || '[pick one]') + // D398: as drawn on the canvas
       (val('c-msg') ? '\n\n' + val('c-msg') : '');
     const href = WA + '?text=' + encodeURIComponent(msg);
     const slip = (id: string, v: string, ph: string) => { const n = $(id); n.textContent = v || ph; n.classList.toggle('empty', !v); };
@@ -278,6 +283,7 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
     slip('s-name', val('c-name'), '[your name]');
     slip('s-mobile', val('c-mobile'), '[your mobile number]');
     slip('s-wa', val('c-wa'), 'Same as mobile');
+    slip('s-found', foundValue('c-found'), '[pick one]');
     slip('s-msg', val('c-msg'), 'No question added');
     const wl = document.getElementById('c-wa-link') as HTMLAnchorElement | null;
     if (wl) wl.href = href;
@@ -293,17 +299,19 @@ const startMsg = 'Hi Glacial, I need help with: [pick a topic]\nName: [name]';
     render();
   }));
   ['c-name', 'c-mobile', 'c-wa', 'c-msg'].forEach((id) => $(id).addEventListener('input', render));
+  onFound('c-found', render);
   // D283 / D285: with the leads address set, the help form sends a request to the leads sheet instead of opening WhatsApp.
   const cSend = $('c-send') as HTMLAnchorElement;
   const cHost = cSend.closest('.col') as HTMLElement;
+  guardFound(cSend, 'c-found'); // D398: an answer is required before a request goes or WhatsApp opens
   wireLead({
     kind: 'help', button: cSend, host: cHost, before: cHost.querySelector('.link'),
     inputs: ['c-name', 'c-mobile', 'c-wa', 'c-mail', 'c-msg'], required: ['c-mobile'], mobileId: 'c-mobile',
-    collect: () => ({ name: val('c-name'), mobile: val('c-mobile'), whatsapp: val('c-wa'), email: val('c-mail'),
+    collect: () => ({ name: val('c-name'), mobile: val('c-mobile'), whatsapp: val('c-wa'), email: val('c-mail'), found: foundValue('c-found'),
       details: 'Help with: ' + (topic || 'not picked') + (val('c-msg') ? ' | ' + val('c-msg').replace(/\s+/g, ' ') : '') }),
     sentWaHref: () => WA + '?text=' + encodeURIComponent(SENT_OPENING +
       (topic ? '\nTopic: ' + topic : '') + '\nName: ' + (val('c-name') || '[name]') + (val('c-mobile') ? '\nMobile: ' + val('c-mobile') : '') +
-      (val('c-wa') ? '\nWhatsApp: ' + val('c-wa') : '') + (val('c-msg') ? '\n\n' + val('c-msg') : '')),
+      (val('c-wa') ? '\nWhatsApp: ' + val('c-wa') : '') + '\nHow I found Glacial: ' + (foundValue('c-found') || '[pick one]') + (val('c-msg') ? '\n\n' + val('c-msg') : '')),
     hide: () => Array.from(cHost.querySelectorAll<HTMLElement>('.topics, .fields, .preview-label, .slip, .fine, #c-wa-link')).concat(cSend),
     // D347: the screen after a send, as drawn on the ContactSent artboard
     sent: {

@@ -13,6 +13,7 @@ import Base from '../layouts/Base.astro';
 import { phoneDisplay, phoneTel, whatsappUrl } from '../data/site';
 import { leadsOn } from '../lib/leads';
 import BankDetails from '../components/BankDetails.astro';
+import FoundField from '../components/FoundField.astro';
 import bottleNew from '../assets/home/bottle-new.webp';
 import '../styles/tiles.css';
 import '../styles/motion.css';
@@ -193,6 +194,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
       <div class="field"><label for="o-wa">WhatsApp number <span>(if different)</span></label><input id="o-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX-XXXXXXX" /></div>
         <div class="field"><label for="o-addr">Delivery address</label><input id="o-addr" type="text" autocomplete="street-address" placeholder="House, street, area" /></div>
         <div class="field"><label for="o-mail">Email</label><input id="o-mail" type="email" autocomplete="email" required /></div>
+        <FoundField name="o-found" />
       </div>
       <p class="foot">We call you to confirm your delivery day and time.</p>
     </div>
@@ -253,6 +255,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
 <script>
   import { armMotion } from '../lib/motion';
   import { wireLead, leadsOn } from '../lib/leads';
+  import { foundValue, onFound, guardFound } from '../lib/found';
   import { whatsappPlainUrl } from '../data/site';
   // Prices: 00-INDEX D42/D63. Offer: D69/D115 b (WEB100, Rs 100 off the deposit, only with a new-bottle deposit on a delivery order).
   // D283: with the leads address set, the order goes to the leads sheet; otherwise only the pre-filled WhatsApp message the visitor chooses to send.
@@ -339,7 +342,8 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     if (val('o-wa')) m.push('WhatsApp: ' + val('o-wa')); // D165 (d 4): the WhatsApp number is only sent when it differs from the mobile
     m.push('Delivery address: ' + val('o-addr'));
       m.push('Email: ' + val('o-mail')); // D148 (8): the email is required and travels in the message
-      details = m.slice(1).filter((x) => !/^(Name|Mobile|WhatsApp|Delivery address|Email): /.test(x)).join(' | ');
+      m.push('How I found Glacial: ' + (foundValue('o-found') || '[pick one]')); // D398: as drawn on the canvas
+      details = m.slice(1).filter((x) => !/^(Name|Mobile|WhatsApp|Delivery address|Email|How I found Glacial): /.test(x)).join(' | ');
       details = (isFirst ? 'First order | ' : 'Returning customer | ') + details;
       href.href = WA + '?text=' + encodeURIComponent(m.join('\n'));
       sentHref = WA + '?text=' + encodeURIComponent([SENT_OPENING, ...m.slice(1)].join('\n'));
@@ -365,6 +369,8 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
   document.querySelectorAll<HTMLInputElement>('input[name="o-who"]').forEach((r) => r.addEventListener('change', () => { who = r.value as typeof who; render(); }));
   document.querySelectorAll<HTMLInputElement>('input[name="o-way"]').forEach((r) => r.addEventListener('change', () => { way = r.value as typeof way; render(); }));
   ['o-name', 'o-phone', 'o-wa', 'o-addr', 'o-mail'].forEach((id) => $(id).addEventListener('input', render));
+  onFound('o-found', render);
+  guardFound($('sendHref'), 'o-found', () => way !== 'walk'); // D398: an answer is required before an order goes (walk-in sends nothing)
   $('incNew').addEventListener('click', () => { nNew = Math.min(10, nNew + 1); render(); });
   $('decNew').addEventListener('click', () => { nNew = Math.max(0, nNew - 1); render(); });
   $('incEx').addEventListener('click', () => { nEx = Math.min(10, nEx + 1); render(); });
@@ -383,7 +389,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
   lead = wireLead({
     kind: 'order', button: $('sendHref') as HTMLAnchorElement, host: ($('sendHref').closest('.col') as HTMLElement),
     inputs: ['o-name', 'o-phone', 'o-wa', 'o-addr', 'o-mail'], required: ['o-phone', 'o-mail'], mobileId: 'o-phone',
-    collect: () => ({ name: val('o-name'), mobile: val('o-phone'), whatsapp: val('o-wa'), email: val('o-mail'), address: val('o-addr'), details }),
+    collect: () => ({ name: val('o-name'), mobile: val('o-phone'), whatsapp: val('o-wa'), email: val('o-mail'), address: val('o-addr'), details, found: foundValue('o-found') }),
     hide: () => [$('details'), ...Array.from($('sendHref').closest('.col')!.children).filter((c) => !c.matches('.summary')) as HTMLElement[]],
     sentWaHref: () => sentHref,
     // D347: the screen after a send, as drawn on the OrderSent artboard
