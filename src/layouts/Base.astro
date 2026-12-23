@@ -87,5 +87,10 @@ const fabIsWhatsApp = fabHref !== undefined;
         document.querySelectorAll('.wa, .order-now, [data-fab-hide], a[href^="tel:"]:not(.fab-btn)').forEach((el) => io.observe(el));
       }
     </script>
+    <script>
+      // D385: note the advert labels in the address (if any) on every page, so a form sent later can carry them.
+      import { captureCampaign } from '../lib/campaign';
+      captureCampaign();
+    </script>
   </body>
 </html>

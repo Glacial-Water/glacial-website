@@ -2,12 +2,13 @@
 // While leadEndpoint is empty nothing here does anything and every form behaves as before (WhatsApp).
 import { leadEndpoint, leadReplyReadable, hoursLine, phoneDisplay, phoneTel } from '../data/site';
 import { buildSentBox, type SentBoxConfig } from './sentBox';
+import { campaignLabels } from './campaign';
 
 export const leadsOn = leadEndpoint !== '';
 const MAX = 1000; // the receiving end drops anything longer than this, so the page never sends it
 
 export type LeadKind = 'order' | 'subscription' | 'business' | 'area-check' | 'help';
-export type LeadFields = { name?: string; mobile?: string; whatsapp?: string; email?: string; address?: string; area?: string; details?: string };
+export type LeadFields = { name?: string; mobile?: string; whatsapp?: string; email?: string; address?: string; area?: string; details?: string; found?: string };
 
 const el = (id: string) => document.getElementById(id) as HTMLInputElement | null;
 const clip = (v: string | undefined) => (v || '').trim().slice(0, MAX);
@@ -17,6 +18,11 @@ async function post(kind: LeadKind, f: LeadFields, trap: string): Promise<boolea
   body.set('form', kind);
   body.set('page', location.pathname);
   for (const k of ['name', 'mobile', 'whatsapp', 'email', 'address', 'area', 'details'] as const) body.set(k, clip(f[k]));
+  // D398: how the visitor says they found us, under the name the receiving end already takes. Only the three forms that ask send it (never the area checks).
+  if (f.found !== undefined) body.set('how_found', clip(f.found));
+  // D385/D386: which advert brought the visitor, as their own fields. Never named 'source': the receiving end writes that itself.
+  const c = campaignLabels();
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'click_id', 'landing_page'] as const) body.set(k, clip(c[k]));
   body.set('website', trap.slice(0, MAX)); // the hidden trap field; a real visitor leaves it empty
   const ctl = new AbortController();
   const timer = window.setTimeout(() => ctl.abort(), 12000);
@@ -127,7 +133,7 @@ export function wireLead(w: LeadWiring) {
       return;
     }
     (window as any).dataLayer = (window as any).dataLayer || [];
-    (window as any).dataLayer.push({ event: 'site_form_sent', form_kind: w.kind }); // the form's kind only: no name, number, email or address
+    (window as any).dataLayer.push({ event: 'site_form_sent', form_kind: w.kind, campaign: campaignLabels().utm_campaign }); // the form's kind and the campaign name only: no name, number, email or address
     w.hide().forEach((n) => { n.hidden = true; });
     trapWrap.hidden = true; fallbackNote.hidden = true; consent.hidden = true;
     let box: HTMLElement;

@@ -1,0 +1,69 @@
+// D385 / D386: remember which advert brought the visitor, so every form can send it on the lead's row.
+// Held for the visit (in memory) and up to 30 days in the browser (localStorage). A blocked or full store never breaks a page or a form:
+// every read and write is wrapped, and the labels still travel for the visit from memory.
+// A newer advert click replaces the older labels. Nothing here is shown to the visitor.
+
+export type CampaignLabels = {
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  /** whichever click id came, written 'gclid:<value>' or 'fbclid:<value>' (gclid first if both came) */
+  click_id: string;
+  /** the first page landed on, path only (no query string) */
+  landing_page: string;
+};
+
+const KEY = 'glacial_campaign_v1';
+const DAYS_30 = 30 * 24 * 60 * 60 * 1000;
+const MAX = 200; // each label is short; anything longer is cut
+
+const EMPTY: CampaignLabels = { utm_source: '', utm_medium: '', utm_campaign: '', click_id: '', landing_page: '' };
+let memory: CampaignLabels | null = null;
+let captured = false;
+
+const clean = (v: string | null | undefined) => (v || '').trim().slice(0, MAX);
+
+function load(): CampaignLabels | null {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    const j = JSON.parse(raw);
+    if (!j || typeof j.t !== 'number' || Date.now() - j.t > DAYS_30 || !j.v) return null; // older than 30 days: forgotten
+    return { ...EMPTY, ...j.v } as CampaignLabels;
+  } catch { return null; }
+}
+
+function save(v: CampaignLabels) {
+  try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v })); } catch { /* blocked or full: the visit still has it in memory */ }
+}
+
+/** Call once on every page. Reads the address bar; a page with advert labels replaces whatever was held. */
+export function captureCampaign() {
+  if (captured) return;
+  captured = true;
+  try {
+    const q = new URLSearchParams(location.search);
+    const utm_source = clean(q.get('utm_source'));
+    const utm_medium = clean(q.get('utm_medium'));
+    const utm_campaign = clean(q.get('utm_campaign'));
+    const gclid = clean(q.get('gclid'));
+    const fbclid = clean(q.get('fbclid'));
+    if (utm_source || utm_medium || utm_campaign || gclid || fbclid) {
+      const fresh: CampaignLabels = {
+        utm_source, utm_medium, utm_campaign,
+        click_id: gclid ? 'gclid:' + gclid : fbclid ? 'fbclid:' + fbclid : '',
+        landing_page: location.pathname,
+      };
+      memory = fresh;
+      save(fresh);
+    } else {
+      memory = load(); // an earlier visit's labels, if still inside 30 days
+    }
+  } catch { memory = memory || null; }
+}
+
+/** The labels to send with a lead; all five names always present (empty when no advert brought the visitor). */
+export function campaignLabels(): CampaignLabels {
+  if (!captured) captureCampaign();
+  return { ...EMPTY, ...(memory || {}) };
+}

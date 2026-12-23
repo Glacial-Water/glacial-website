@@ -17,10 +17,10 @@
 .gl-pic .gl-ov { position: absolute; display: block; pointer-events: none; }
 
 /* Security tile copy: fixed height so both steppers sit on one line */
-.gl-tile-copy { height: 212px; box-sizing: border-box; padding: 10px 12px 12px; display: flex; flex-direction: column; text-align: left; }
+.gl-tile-copy { height: 268px; box-sizing: border-box; padding: 10px 12px 12px; display: flex; flex-direction: column; text-align: left; }
 .gl-tile-copy .gl-name { margin-top: 6px; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--navy); }
 .gl-tile-copy .gl-desc { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--navy); }
 .gl-tile-copy .gl-desc strong { font-weight: 700; }
 .gl-tile-copy > .gl-stepper.gl-stepper { margin-top: auto; }
-.gl-chip { align-self: flex-start; padding: 3px 8px; border-radius: 999px; background: #1a2a5b; color: #ffffff; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.08em; }
+.gl-chip { align-self: flex-start; padding: 3px 8px; border-radius: 12px; background: #1a2a5b; color: #ffffff; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.08em; }
 .gl-stepper { justify-content: space-between; }
