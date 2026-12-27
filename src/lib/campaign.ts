@@ -71,8 +71,8 @@ export function campaignLabels(): CampaignLabels {
 }
 
 /**
- * D415: one space and the short code in round brackets at the very end of a wa.me link's pre-filled text,
- * e.g. ' (OFFC)'. No text in the link, no utm_campaign, or a campaign not in the code file: the link is returned unchanged.
+ * D415 / D416: spaces at the end of a wa.me link's pre-filled text are removed, then the short code goes on its own
+ * new last line in round brackets, e.g. '\n(OFFC)'. No text in the link, no utm_campaign, or a campaign not in the code file: the link is returned unchanged.
  * Safe to call twice: a text that already ends with the code is left alone.
  */
 export function withCampaignCode(href: string): string {
@@ -83,9 +83,9 @@ export function withCampaignCode(href: string): string {
     if (!text) return href;
     const code = campaignCodes[campaignLabels().utm_campaign];
     if (!code) return href;
-    const tail = ' (' + code + ')';
+    const tail = '\n(' + code + ')';
     if (text.endsWith(tail)) return href;
-    return href.replace(/([?&]text=)[^&#]*/, (_m, k) => k + encodeURIComponent(text + tail));
+    return href.replace(/([?&]text=)[^&#]*/, (_m, k) => k + encodeURIComponent(text.replace(/ +$/, '') + tail));
   } catch { return href; }
 }
 
