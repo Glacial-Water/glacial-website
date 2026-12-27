@@ -13,6 +13,8 @@ export type CampaignLabels = {
   landing_page: string;
 };
 
+import { campaignCodes } from '../data/campaignCodes';
+
 const KEY = 'glacial_campaign_v1';
 const DAYS_30 = 30 * 24 * 60 * 60 * 1000;
 const MAX = 200; // each label is short; anything longer is cut
@@ -66,4 +68,34 @@ export function captureCampaign() {
 export function campaignLabels(): CampaignLabels {
   if (!captured) captureCampaign();
   return { ...EMPTY, ...(memory || {}) };
+}
+
+/**
+ * D415: one space and the short code in round brackets at the very end of a wa.me link's pre-filled text,
+ * e.g. ' (OFFC)'. No text in the link, no utm_campaign, or a campaign not in the code file: the link is returned unchanged.
+ * Safe to call twice: a text that already ends with the code is left alone.
+ */
+export function withCampaignCode(href: string): string {
+  try {
+    const u = new URL(href);
+    if (u.hostname !== 'wa.me') return href;
+    const text = u.searchParams.get('text');
+    if (!text) return href;
+    const code = campaignCodes[campaignLabels().utm_campaign];
+    if (!code) return href;
+    const tail = ' (' + code + ')';
+    if (text.endsWith(tail)) return href;
+    return href.replace(/([?&]text=)[^&#]*/, (_m, k) => k + encodeURIComponent(text + tail));
+  } catch { return href; }
+}
+
+/** Call once on every page: any wa.me link gets the code at the moment it is tapped, whoever built it or whenever its text last changed. */
+export function watchWhatsAppLinks() {
+  const fix = (e: Event) => {
+    const a = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"]') as HTMLAnchorElement | null;
+    if (!a) return;
+    const next = withCampaignCode(a.href);
+    if (next !== a.href) a.href = next;
+  };
+  ['click', 'auxclick', 'contextmenu', 'touchstart'].forEach((t) => document.addEventListener(t, fix, { capture: true, passive: true }));
 }
