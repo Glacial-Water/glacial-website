@@ -72,7 +72,7 @@ export function campaignLabels(): CampaignLabels {
 
 /**
  * D415 / D416: spaces at the end of a wa.me link's pre-filled text are removed, then the short code goes on its own
- * new last line in round brackets, e.g. '\n(OFFC)'. No text in the link, no utm_campaign, or a campaign not in the code file: the link is returned unchanged.
+ * new last line in round brackets, e.g. '\n(OFFC)'. No text in the link, or no listed campaign and no gclid/fbclid click id: the link is returned unchanged.
  * Safe to call twice: a text that already ends with the code is left alone.
  */
 export function withCampaignCode(href: string): string {
@@ -81,7 +81,10 @@ export function withCampaignCode(href: string): string {
     if (u.hostname !== 'wa.me') return href;
     const text = u.searchParams.get('text');
     if (!text) return href;
-    const code = campaignCodes[campaignLabels().utm_campaign];
+    const lb = campaignLabels();
+    // D424: a listed campaign always wins; otherwise an unlisted paid click gets GADS (Google) or META (Facebook).
+    const code = campaignCodes[lb.utm_campaign]
+      || (lb.click_id.startsWith('gclid:') ? 'GADS' : lb.click_id.startsWith('fbclid:') ? 'META' : '');
     if (!code) return href;
     const tail = '\n(' + code + ')';
     if (text.endsWith(tail)) return href;
