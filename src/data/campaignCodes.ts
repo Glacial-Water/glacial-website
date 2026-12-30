@@ -6,4 +6,5 @@ export const campaignCodes: Record<string, string> = {
   'GW-2026-12-F1': 'FORM',
   'GW-2026-12-S1': 'SEG',
   'leads-search': 'SRCH',
+  'shop-refill': 'SHOP',
 };
