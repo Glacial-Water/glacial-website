@@ -142,7 +142,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
           <span class="card-body">
             <span class="name-row"><input class="radio" type="radio" name="o-way" value="walk" /><span class="nm">Walk-in refill</span><span class="pr">Rs 200<small> /refill</small></span></span>
             <span class="strong">Every 11th refill is free.</span>
-            <span class="small muted">At any Glacial shop. Bring your bottle.</span>
+            <span class="small muted">At our Johar Town shop. Bring your bottle.</span>
           </span>
         </label>
 
@@ -294,7 +294,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     let wayLine: [string, string];
     if (way === 'weekly') wayLine = ['Weekly subscription, ' + bottles(count), rs(P.weekly * count) + ' a week'];
     else if (way === 'express') wayLine = ['Express, ' + bottles(count), rs(P.express * count)];
-    else wayLine = ['Walk-in refill, at the shop', rs(P.walk) + ' a refill'];
+    else wayLine = ['Walk-in refill, at our Johar Town shop', rs(P.walk) + ' a refill'];
     lines.push(wayLine);
     const hasOffer = isFirst && nNew > 0 && isDelivery;
     const startPay = Math.max(0, start - (hasOffer ? P.offer : 0));
