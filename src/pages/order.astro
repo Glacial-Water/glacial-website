@@ -3,7 +3,7 @@
 // D283: the order form sends one request to Glacial's own leads sheet (leadEndpoint in src/data/site.ts) and to the team by email; the fields also fill the pre-filled WhatsApp message (the fallback if a send fails, and the whole route while leadEndpoint is empty).
 // Nothing is sold or shared; no other database.
 // Motion: the three way-tile pictures only (D147, 30 Oct); the security tiles stay still. Prices D42/D63; WEB100 only with a new-bottle deposit on a delivery order (D69, D115 b).
-// Step 1 per D151 g (amends D115 f): 'We call you' / 'We call you to confirm your delivery day and time.'
+// Step 1 per D151 g (amends D115 f): 'We call you' / 'We call you to confirm your delivery day.'
 // 30 Oct (canvas v41, D148 d, D157): Walk-in first, Weekly preselected; way-tile motion; ?new=&ex= presets from Products and prices.
 // Round 5 (29 Oct, canvas v39; D144-D150): one-bottle New tile and one-old-one-new Exchange tile, one price-circle component, 'Shop Locations →', required Email, 'Every 11th refill is free.'
 // How you pay (D202): homes pay per delivery, cash or bank transfer; no monthly billing or cheque on home copy. Bank details block in step 3 (D202 d). No monthly total (D91).
@@ -196,7 +196,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
         <div class="field"><label for="o-mail">Email</label><input id="o-mail" type="email" autocomplete="email" required /></div>
         <FoundField name="o-found" />
       </div>
-      <p class="foot">We call you to confirm your delivery day and time.</p>
+      <p class="foot">We call you to confirm your delivery day.</p>
     </div>
   </section>
 
@@ -241,7 +241,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
       <div id="next-delivery">
         <h2>What happens next</h2>
         <ol class="steps">
-          <li><span class="node" aria-hidden="true">1</span><span class="label">We call you<span class="note">We call you to confirm your delivery day and time.</span></span></li>
+          <li><span class="node" aria-hidden="true">1</span><span class="label">We call you<span class="note">We call you to confirm your delivery day.</span></span></li>
           <li><span class="node" aria-hidden="true">2</span><span class="label">Fresh, certified water at your door<span class="note" id="nextNote">Same day, same time, every week.</span></span></li>
           <li><span class="node" aria-hidden="true">3</span><span class="label">You pay when it arrives<span class="note">Pay cash when your water arrives, or by bank transfer after each delivery. Buying at the shop? Pay cash at the counter.</span></span></li>
         </ol>
@@ -395,7 +395,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
     // D347: the screen after a send, as drawn on the OrderSent artboard
     sent: {
       headline: 'Your order is with our team.',
-      sub: 'Nothing more to do. We call you to confirm your delivery day and time.',
+      sub: 'Nothing more to do. We call you to confirm your delivery day.',
       slipTitle: 'Your order',
       rows: () => {
         const parts: string[] = [];
@@ -403,7 +403,7 @@ const tracker = [['1', 'Bottles'], ['2', 'Delivery'], ['3', 'Send']];
         else parts.push(bottles(nFill));
         return [['Bottles', parts.join(', ')], ['How you get it', way === 'weekly' ? 'Weekly' : 'Express'], ['Name', val('o-name')], ['Mobile (we call you on this)', val('o-phone')], ['Delivery address', val('o-addr')]];
       },
-      steps: ['Our team has your order.', 'We call you to confirm your delivery day and time.', 'Certified water at your door.'],
+      steps: ['Our team has your order.', 'We call you to confirm your delivery day.', 'Certified water at your door.'],
       optionalLine: 'Your order is already with us. Want a copy in a chat? One tap opens WhatsApp with your order typed out.',
     },
   });

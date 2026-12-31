@@ -300,7 +300,7 @@ const star = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9
   <section class="band navy contact">
     <div class="col">
       <h2>Order your first bottle</h2>
-      <p class="sub">Send your order online. We call you to confirm your delivery day and time.</p>
+      <p class="sub">Send your order online. We call you to confirm your delivery day.</p>
       <a class="order-now" href={`${base}order/`}>Order now</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>
     </div>
@@ -325,7 +325,7 @@ const star = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9
       <div class="field"><label for="o-addr">Delivery address</label><input id="o-addr" type="text" autocomplete="street-address" /></div>
       <div class="field"><label for="o-mail">Email</label><input id="o-mail" type="email" autocomplete="email" required /></div>
     </div>
-    <p class="foot">We call you to confirm your delivery day and time.</p>
+    <p class="foot">We call you to confirm your delivery day.</p>
     <a class="wa" id="oHref" href={whatsappUrl}><Fragment set:html={waGlyph} />{leadsOn ? 'Claim my offer' : 'Claim my offer on WhatsApp'}</a>
     <button type="button" class="cancel" data-close-offer>Not yet — keep looking</button>
   </dialog>

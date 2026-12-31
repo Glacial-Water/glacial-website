@@ -28,7 +28,7 @@ const waDelivery = whatsappPlainUrl;
 const steps = [
   'Check your area|Type it in below. The answer shows right away.',
   'Send your order on this site|Your bottles and your address.',
-  'We call you|We call you to confirm your delivery day and time.',
+  'We call you|We call you to confirm your delivery day.',
 ];
 // Calendar: four weeks, one column marked with the same 3-hour window. Thursday 11am–2pm is only an example; the day and time are set on our call (D151 f, g).
 const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -52,7 +52,7 @@ const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay:
             ))}
           </ul>
         </div>
-        <p class="cal-key"><span class="sw" aria-hidden="true"></span><span>Your day and your 3-hour window. The same every week.<span class="cal-eg">Example: Thursdays, 11am–2pm. We call you to set yours.</span></span></p>
+        <p class="cal-key"><span class="sw" aria-hidden="true"></span><span>Your day and your 3-hour window. The same every week.<span class="cal-eg">We give you your delivery day. We call you to confirm it.</span></span></p>
       </div>
     </div>
   </section>
@@ -240,7 +240,7 @@ const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay:
   <section class="band navy contact">
     <div class="col">
       <h2>Start your subscription today!</h2>
-      <p class="lede">Send your order online. We call you to confirm your delivery day and time.</p>
+      <p class="lede">Send your order online. We call you to confirm your delivery day.</p>
       <a class="order-now" href={`${base}order/`}>Order now</a>
       <a class="wa" href={waDelivery}><Fragment set:html={waGlyph} />Ask about delivery</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>
