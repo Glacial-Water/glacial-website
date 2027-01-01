@@ -89,8 +89,9 @@ const fabIsWhatsApp = fabHref !== undefined;
     </script>
     <script>
       // D385: note the advert labels in the address (if any) on every page, so a form sent later can carry them.
-      import { captureCampaign, watchWhatsAppLinks } from '../lib/campaign';
+      import { captureCampaign, watchWhatsAppLinks, pushCampaignCode } from '../lib/campaign';
       captureCampaign();
+      pushCampaignCode(); // D429: the advert code goes to the dataLayer once, before any tap
       watchWhatsAppLinks(); // D415: the short campaign code ends every pre-filled WhatsApp text
     </script>
   </body>

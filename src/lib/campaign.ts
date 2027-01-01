@@ -71,8 +71,35 @@ export function campaignLabels(): CampaignLabels {
 }
 
 /**
+ * D424: the short advert code for this visit. A listed campaign always wins; otherwise an unlisted paid click gets
+ * GADS (Google) or META (Facebook). Empty when no advert brought the visitor. One rule, used by the WhatsApp text and the dataLayer (D429).
+ */
+export function campaignCode(): string {
+  const lb = campaignLabels();
+  return campaignCodes[lb.utm_campaign]
+    || (lb.click_id.startsWith('gclid:') ? 'GADS' : lb.click_id.startsWith('fbclid:') ? 'META' : '');
+}
+
+/**
+ * D429: call once on every page, right after captureCampaign(). Pushes {campaign_code: '<CODE>'} to window.dataLayer once,
+ * so the tap events can carry it. No code, no push. Nothing else goes in the push (no name, number, page text or click id).
+ */
+let pushed = false;
+export function pushCampaignCode() {
+  if (pushed) return;
+  pushed = true;
+  try {
+    const code = campaignCode();
+    if (!code) return;
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ campaign_code: code });
+  } catch { /* never break a page */ }
+}
+
+/**
  * D415 / D416: spaces at the end of a wa.me link's pre-filled text are removed, then the short code goes on its own
- * new last line in round brackets, e.g. '\n(OFFC)'. No text in the link, no utm_campaign, or a campaign not in the code file: the link is returned unchanged.
+ * new last line in round brackets, e.g. '\n(OFFC)'. No text in the link, or no listed campaign and no gclid/fbclid click id: the link is returned unchanged.
  * Safe to call twice: a text that already ends with the code is left alone.
  */
 export function withCampaignCode(href: string): string {
@@ -81,7 +108,7 @@ export function withCampaignCode(href: string): string {
     if (u.hostname !== 'wa.me') return href;
     const text = u.searchParams.get('text');
     if (!text) return href;
-    const code = campaignCodes[campaignLabels().utm_campaign];
+    const code = campaignCode();
     if (!code) return href;
     const tail = '\n(' + code + ')';
     if (text.endsWith(tail)) return href;
