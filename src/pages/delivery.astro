@@ -1,6 +1,6 @@
 ---
 // How delivery works (D124, revised D166), built from DeliveryB.dc.html (canvas version 56).
-// 31 Oct (D151 f, g, h, i; D157 a; D163; D165 d): calendar with the same 3-hour window every week (an example, no slot promised), step 3 'We call you',
+// 31 Oct (D151 f, g, h, i; D157 a; D163; D165 d): step 3 'We call you',
 // the drawn doorstep swap (7 s cycle, still with reduced motion), deposit + exchange side by side, mobile + WhatsApp fields in the area message, D163 way-tile motion.
 // How you pay (D127) and both shop addresses (D131 DHA, D132 Johar Town) are settled. Nothing invented.
 // Motion: CSS/SVG only, plays once when 35% of the picture is in view; reduced motion or no script shows the finished picture, no layout shift.
@@ -30,10 +30,6 @@ const steps = [
   'Send your order on this site|Your bottles and your address.',
   'We call you|We call you to confirm your delivery day.',
 ];
-// Calendar: four weeks, one column marked with the same 3-hour window. Thursday 11am–2pm is only an example; the day and time are set on our call (D151 f, g).
-const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const mark = 3;
-const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay: `${(0.2 + Math.floor(i / 7) * 0.25).toFixed(2)}s` }));
 ---
 <Base fabHref={waDelivery} title="How delivery works — Glacial" socialDescription="How Glacial delivery works in Lahore: weekly subscription, express delivery, delivery hours and our shops." description="How Glacial delivery works in Lahore: weekly subscription, express delivery, delivery hours and our shops.">
   <section class="band navy">
@@ -301,16 +297,8 @@ const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay:
   .foot.big { margin-top: 12px; font-size: var(--body-small-size); line-height: var(--body-small-line); color: var(--navy); }
   /* hero calendar */
   .cal-card { margin-top: 20px; padding: 14px 14px 16px; box-sizing: border-box; background: #fff; border-radius: var(--radius-md); color: var(--navy); }
-  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; align-items: center; margin: 0; padding: 0; list-style: none; }
-  .cal.head { margin-bottom: 8px; }
-  .ch { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-muted); text-align: center; }
-  .ch.on { color: var(--glacier); font-weight: 700; }
-  .cc { height: 34px; border-radius: 8px; background: var(--water-50); display: flex; align-items: center; justify-content: center; }
-  .cc.on { background: var(--glacier); height: 58px; flex-direction: column; gap: 2px; }
-  .ct { font-size: 11px; line-height: 13px; font-weight: 700; color: #fff; letter-spacing: 0.01em; }
   .cal-eg { display: block; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink-muted); }
   .cal-key { margin: 12px 0 0; display: flex; align-items: flex-start; gap: 8px; font-size: var(--body-small-size); line-height: 21px; font-weight: 700; color: var(--navy); }
-  .sw { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 3px; border-radius: 4px; background: var(--glacier); }
   /* steps */
   .stepwrap { margin-top: 16px; }
   .navy-btn { margin-top: 22px; display: flex; align-items: center; justify-content: center; min-height: 56px; box-sizing: border-box; border-radius: var(--radius-md); background: var(--navy); color: #fff; font-size: 19px; line-height: 26px; font-weight: 700; text-decoration: none; }

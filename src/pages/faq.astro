@@ -43,7 +43,7 @@ const groups: Group[] = [
   { key: 'delivery', title: 'Delivery', icon: '<path d="M7 13h15v13H7z"/><path d="M22 17h6l4 4.5V26H22z"/><circle cx="12" cy="28" r="2.5"/><circle cx="27" cy="28" r="2.5"/>', items: [
     { id: 'd1', q: 'Do you deliver to my area?', kw: 'do you deliver to my area? area deliver lahore where location town dha johar check',
       body: `<p>We deliver across most of Lahore. Type your area and the answer shows right away.</p>${L(base + 'delivery/#d-area', 'Check my area →')}` },
-    { id: 'd2', q: 'How does the weekly subscription work?', kw: 'how does the weekly subscription work? weekly subscription week day time window regular every week schedule',
+    { id: 'd2', q: 'How does the weekly subscription work?', kw: 'how does the weekly subscription work? weekly subscription week day time regular every week schedule',
       body: `<p>Same delivery day, every week. Empty bottles go out, full bottles come in. Two bottles or more. You never have to call. We call you once to set your day.</p>${L(base + 'delivery/', 'How delivery works →')}` },
     { id: 'd3', q: 'I have run out. How fast can you come?', kw: 'i have run out. how fast can you come? run out ran out express fast urgent quick 90 minutes today now',
       body: `<div class="chips">${chip('90 min', 'or less*', true)}${chip('Rs 280', 'per bottle')}</div><p>Express: at your door in 90 minutes or less<a href="#f-express-note" class="star" aria-label="See the note on delivery times">*</a>. Order any time.</p>` },
