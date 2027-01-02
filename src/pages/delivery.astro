@@ -28,7 +28,7 @@ const waDelivery = whatsappPlainUrl;
 const steps = [
   'Check your area|Type it in below. The answer shows right away.',
   'Send your order on this site|Your bottles and your address.',
-  'We call you|We call you to confirm your delivery day and time.',
+  'We call you|We call you to confirm your delivery day.',
 ];
 // Calendar: four weeks, one column marked with the same 3-hour window. Thursday 11am–2pm is only an example; the day and time are set on our call (D151 f, g).
 const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -41,18 +41,7 @@ const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay:
       <h1>Same day. Same time.<br />Every week.</h1>
       <p class="lede">Certified, chlorine-free water at your door. You never have to call.</p>
       <div class="cal-card gl-mo" data-mo>
-        <div role="img" aria-label="One month on a calendar. In each of the four weeks the same day, Thursday, is marked with a bottle and the same three-hour window, 11am to 2pm. This is an example.">
-          <div class="cal head" aria-hidden="true">{dayNames.map((n, i) => <span class={`ch${i === mark ? ' on' : ''}`}>{n}</span>)}</div>
-          <ul class="cal" aria-hidden="true">
-            {cells.map((c) => (
-              <li class={`cc${c.on ? ' on' : ''}`}>
-                {c.on && <svg class="pop" width="16" height="22" viewBox="0 0 36 48" style={`--d:${c.delay}`}><rect x="13" y="1" width="10" height="6" rx="2" fill="#ffffff" /><rect x="14.5" y="6" width="7" height="6" fill="#d9ecf6" /><path d="M14 11h8c5 3 11 6 11 13v19q0 4-4 4H7q-4 0-4-4V24c0-7 6-10 11-13z" fill="#d9ecf6" /><rect x="8" y="22" width="3" height="20" rx="1.5" fill="#ffffff" opacity="0.7" /></svg>}
-                {c.on && <span class="ct pop" style={`--d:${c.delay}`}>11–2</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p class="cal-key"><span class="sw" aria-hidden="true"></span><span>Your day and your 3-hour window. The same every week.<span class="cal-eg">Example: Thursdays, 11am–2pm. We call you to set yours.</span></span></p>
+        <p class="cal-key"><span>We give you your delivery day. The same every week.<span class="cal-eg">We give you your delivery day. We call you to confirm it.</span></span></p>
       </div>
     </div>
   </section>
@@ -240,7 +229,7 @@ const cells = Array.from({ length: 28 }, (_, i) => ({ on: i % 7 === mark, delay:
   <section class="band navy contact">
     <div class="col">
       <h2>Start your subscription today!</h2>
-      <p class="lede">Send your order online. We call you to confirm your delivery day and time.</p>
+      <p class="lede">Send your order online. We call you to confirm your delivery day.</p>
       <a class="order-now" href={`${base}order/`}>Order now</a>
       <a class="wa" href={waDelivery}><Fragment set:html={waGlyph} />Ask about delivery</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>

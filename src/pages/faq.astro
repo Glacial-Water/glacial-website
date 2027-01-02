@@ -44,7 +44,7 @@ const groups: Group[] = [
     { id: 'd1', q: 'Do you deliver to my area?', kw: 'do you deliver to my area? area deliver lahore where location town dha johar check',
       body: `<p>We deliver across most of Lahore. Type your area and the answer shows right away.</p>${L(base + 'delivery/#d-area', 'Check my area →')}` },
     { id: 'd2', q: 'How does the weekly subscription work?', kw: 'how does the weekly subscription work? weekly subscription week day time window regular every week schedule',
-      body: `<div class="week" role="img" aria-label="A week with Thursday marked, 11am to 2pm, as an example"><span>M</span><span>T</span><span>W</span><span class="on">T<i>11–2</i></span><span>F</span><span>S</span><span>S</span></div><p>Same day, same 3-hour window, every week. Empty bottles go out, full bottles come in. Two bottles or more. You never have to call. We call you once to set your day.</p>${L(base + 'delivery/', 'How delivery works →')}` },
+      body: `<p>Same delivery day, every week. Empty bottles go out, full bottles come in. Two bottles or more. You never have to call. We call you once to set your day.</p>${L(base + 'delivery/', 'How delivery works →')}` },
     { id: 'd3', q: 'I have run out. How fast can you come?', kw: 'i have run out. how fast can you come? run out ran out express fast urgent quick 90 minutes today now',
       body: `<div class="chips">${chip('90 min', 'or less*', true)}${chip('Rs 280', 'per bottle')}</div><p>Express: at your door in 90 minutes or less<a href="#f-express-note" class="star" aria-label="See the note on delivery times">*</a>. Order any time.</p>` },
     { id: 'd4', q: 'Until what time can I book a delivery?', kw: 'until what time can i book a delivery? time book booking 7pm hours open shop timing late evening',
@@ -59,7 +59,7 @@ const groups: Group[] = [
   ] },
   { key: 'ordering', title: 'Ordering and paying', icon: '<rect x="8" y="13" width="24" height="15" rx="3"/><circle cx="20" cy="20.5" r="3.5"/><path d="M12 17.5v6M28 17.5v6"/>', items: [
     { id: 'o1', q: 'How do I order?', kw: 'how do i order? order how start new customer whatsapp buy',
-      body: `<p>Pick your bottles on the Order page and send your order. We call you to confirm your delivery day and time.</p>${L(base + 'order/', 'Order now →')}` },
+      body: `<p>Pick your bottles on the Order page and send your order. We call you to confirm your delivery day.</p>${L(base + 'order/', 'Order now →')}` },
     { id: 'o2', q: 'How do I pay?', kw: 'how do i pay? pay payment cash shop counter bank transfer cheque monthly card money',
       body: `<div class="chips">${chip('Cash', 'when it arrives', true)}</div><p>Pay cash when your water arrives, or by bank transfer after each delivery. Buying at the shop? Pay cash at the counter. You pay nothing on this website.</p><p>Businesses: most are billed monthly and can pay by cheque or bank transfer.</p>${L(base + 'contact/#how-you-pay', 'See our bank details →')}` },
     { id: 'o3', q: 'Do you supply offices and shops?', kw: 'do you supply offices and shops? office business company shop school restaurant bulk corporate',
@@ -144,7 +144,7 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
   <section class="band navy closing">
     <div class="col">
       <h2>Got your answer? Order online.</h2>
-      <p class="sub">Still have a question? Message us, or call. We call you to confirm your delivery day and time.</p>
+      <p class="sub">Still have a question? Message us, or call. We call you to confirm your delivery day.</p>
       <a class="order-now" href={`${base}order/`}>Order now</a>
       <a class="wa" id="f-ask" href={askDefault}><Fragment set:html={waGlyph} /> Ask on WhatsApp</a>
       <a class="call" href={`tel:${phoneTel}`}><CallIcon />Or call {phoneDisplay}</a>

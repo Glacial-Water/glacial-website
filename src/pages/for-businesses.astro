@@ -28,7 +28,6 @@ const places = [
   ['Schools', '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'],
   ['Restaurants', '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2.2 0-4 2.5-4 6v4h4"/>'],
 ];
-const days = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']];
 const pays = [
   ['Bank transfer', 'Pay from your business account.', '<path d="M3 9l9-5 9 5"/><path d="M5 10v7M10 10v7M14 10v7M19 10v7"/><path d="M3 20h18"/>'],
   ['Cheque', 'Businesses can pay by cheque.', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/>'],
@@ -38,7 +37,7 @@ const pays = [
 const steps = [
   'Tell us what your team needs|Bottles a week and your best days.',
   'Your account manager calls you|We plan it with you and send your proposal.',
-  'We fix your delivery days|We call you to confirm your delivery day and time.',
+  'We fix your delivery day|We call you to confirm your delivery day.',
   'Full bottles in, empties out|Every week, like clockwork. You never have to call.',
 ];
 ---
@@ -46,7 +45,7 @@ const steps = [
   <section class="band navy">
     <div class="col">
       <h1>Your team never runs out.</h1>
-      <p class="lede">Certified, chlorine-free water for your office, shop or school. Priced for your volume. Delivered on your days.</p>
+      <p class="lede">Certified, chlorine-free water for your office, shop or school. Priced for your volume. Delivered on your day.</p>
       <div class="rackbox gl-mo" id="rackbox">
         <svg class="gl-rack" role="img" aria-label="A water rack at work, two shelves of full Glacial bottles" viewBox="0 0 325 196" width="325" height="196">
           <rect x="4" y="4" width="6" height="190" rx="2" fill="#1a2a5b" />
@@ -110,7 +109,7 @@ const steps = [
               <g fill="#6fb6dc"><rect x="28" y="40" width="8" height="14" rx="2" /><rect x="62" y="40" width="8" height="14" rx="2" /><rect x="96" y="40" width="8" height="14" rx="2" /></g>
             </svg>
           </span>
-          <span><span class="fit-t">Custom schedule</span><span class="fit-s">Your days. Your times. Every week.</span></span>
+          <span><span class="fit-t">Custom schedule</span><span class="fit-s">Same day, every week.</span></span>
         </li>
       </ul>
     </div>
@@ -188,7 +187,7 @@ const steps = [
   <section class="band pale quote" id="b-quote">
     <div class="col">
       <h2>Get your business quote</h2>
-      <p class="ask">Tell us your bottles and your best days. Your account manager calls you with your price.</p>
+      <p class="ask">Tell us your bottles. Your account manager calls you with your price.</p>
       <div class="qbox">
         <div class="stepper-row">
           <span id="b-count-label" class="lbl">Bottles a week</span>
@@ -204,14 +203,8 @@ const steps = [
           ))}
         </ul>
         <p class="more" id="b-more-note" hidden></p>
-        <div class="daybox" role="group" aria-labelledby="b-days-label">
-          <span id="b-days-label" class="lbl dl">Best delivery days</span>
-          <ul class="days">
-            {days.map(([short, full]) => (
-              <li><button type="button" class="day" aria-pressed="false" aria-label={full} data-day={short}>{short}</button></li>
-            ))}
-          </ul>
-          <p class="hint">Pick as many as you like. We confirm them on the call.</p>
+        <div class="daybox">
+          <p class="hint">We give you your delivery day.</p>
         </div>
         <dl class="rows">
           <div class="row"><dt>Your price</dt><dd>Custom, for your volume</dd></div>
@@ -267,9 +260,8 @@ const steps = [
   const bodies = Array.from(document.querySelectorAll<SVGElement>('#b-grid .body'));
     function links() {
     const wa = val('b-wa');
-    const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
     const msg = OPENING + (val('b-biz') || '[business]') + '\nName: ' + (val('b-name') || '[name]') + '\nMobile: ' + (val('b-phone') || '[mobile]') + (wa ? '\nWhatsApp: ' + wa : '') +
-      '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss') +
+      '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count +
       '\nHow I found Glacial: ' + (foundValue('b-found') || '[pick one]'); // D398: as drawn on the canvas
     ($('b-send') as HTMLAnchorElement).href = WA + '?text=' + encodeURIComponent(msg);
   }
@@ -316,15 +308,13 @@ const steps = [
     kind: 'business', button: $('b-send') as HTMLAnchorElement, host: bHost, before: document.getElementById('b-express-note'),
     inputs: ['b-biz', 'b-name', 'b-phone', 'b-wa', 'b-mail', 'b-area'], required: ['b-phone', 'b-mail'], mobileId: 'b-phone',
     collect: () => {
-      const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
       return { name: val('b-name'), mobile: val('b-phone'), whatsapp: val('b-wa'), email: val('b-mail'), area: val('b-area'), found: foundValue('b-found'),
-        details: 'Business: ' + (val('b-biz') || 'not given') + ' | Bottles a week: ' + count + ' | Best days: ' + (picked.length ? picked.join(', ') : 'to discuss') };
+        details: 'Business: ' + (val('b-biz') || 'not given') + ' | Bottles a week: ' + count };
     },
     sentWaHref: () => {
       const wa = val('b-wa');
-      const picked = Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day);
       return WA + '?text=' + encodeURIComponent(SENT_OPENING + '\nBusiness: ' + (val('b-biz') || '[business]') + '\nName: ' + (val('b-name') || '[name]') + '\nMobile: ' + (val('b-phone') || '[mobile]') + (wa ? '\nWhatsApp: ' + wa : '') +
-        '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nBest days: ' + (picked.length ? picked.join(', ') : 'to discuss') + '\nHow I found Glacial: ' + (foundValue('b-found') || '[pick one]'));
+        '\nArea: ' + (val('b-area') || '[area]') + '\nBottles a week: ' + count + '\nHow I found Glacial: ' + (foundValue('b-found') || '[pick one]'));
     },
     hide: () => [$('b-send'), ...Array.from(bHost.querySelectorAll<HTMLElement>('.ask, .qbox, .fields, .foot:not(#b-express-note)'))],
     // D347: the screen after a send, as drawn on the QuoteSent artboard
@@ -334,17 +324,12 @@ const steps = [
       slipTitle: 'Your quote request',
       rows: () => [
         ['Bottles', String(count)],
-        ['Best delivery days', Array.from(document.querySelectorAll<HTMLElement>('.day[aria-pressed="true"]')).map((d) => d.dataset.day).join(', ')],
         ['Business', val('b-biz')], ['Mobile (we call you on this)', val('b-phone')], ['WhatsApp', val('b-wa')],
       ],
       steps: ['Our team has your quote request.', 'Your account manager calls you back with your price.', 'Full bottles on your days.'],
       optionalLine: 'Your request is already with us. Want to chat as well? One tap opens WhatsApp with your request typed out.',
     },
   });
-  document.querySelectorAll<HTMLElement>('.day').forEach((d) => d.addEventListener('click', () => {
-    d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-    links();
-  }));
   render();
   // Motion (D110): the rack plays once when 35% is in view. Reduced motion or no IntersectionObserver: never armed, the full rack just shows.
   // The account manager track fills once in the same way (D165 d 2).
